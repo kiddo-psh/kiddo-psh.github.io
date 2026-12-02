@@ -6,10 +6,18 @@ import { SITE } from '../site.config';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  ogType?: string;
 }
-const { title, description = SITE.description } = Astro.props;
-const pageTitle = `${title} · ${SITE.title}`;
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/og/site.png',
+  ogType = 'website',
+} = Astro.props;
+const pageTitle = title === SITE.title ? title : `${title} · ${SITE.title}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogUrl = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 ---
 <!doctype html>
 <html lang="ko">
@@ -19,7 +27,19 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg-xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
   </head>
   <body>
     <slot />
