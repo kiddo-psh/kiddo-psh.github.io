@@ -1,400 +1,907 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ListRow from '../components/ListRow.astro';
-import { SITE } from '../site.config';
-import { glyph } from '../lib/format';
-import { portfolioCases as cases, highlights, skills, education, awards, certificates, otherProjects } from '../data/portfolio';
-import { inline as inlineSvg } from '../lib/inline-svg.mjs';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Download from '@lucide/astro/icons/download';
-import Mail from '@lucide/astro/icons/mail';
-import Printer from '@lucide/astro/icons/printer';
 
 /*
- * 포트폴리오. 제출한 이력서와 같은 내용·순서를 쓰고, 화면에서는 블로그의 공통 색상을 사용한다.
- * 프로젝트마다 개요(소개·담당·숫자·화면)와 문제 해결 사례 두 개(상황 → 해결 → 성과)를 한 열로 쌓는다.
- * 보조 글은 숫자를 다르게 읽게 만드는 것만 둔다. 나머지 설명은 프로젝트 상세 페이지에 있다.
+ * 포트폴리오 PDF(13장)의 글과 그림을 페이지로 옮긴 것.
+ * 슬라이드 쪽수와 바닥글은 덱의 페이지 표시라 넣지 않는다.
  */
 
-// **강조**만 허용한다. 나머지는 이스케이프해서 데이터의 꺾쇠가 마크업이 되지 않게 한다
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (s: string) => escape(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-const pct = (v: number, max: number) => `${Math.max(2, (v / max) * 100)}%`;
-
-/** 제출용 가로 슬라이드. 주소는 ASCII로 두고, 받을 때 파일 이름만 한글로 준다. */
-const portfolioPdf = '/assets/portfolio/park-sihyeon-portfolio.pdf';
-const portfolioPdfName = '박시현_포트폴리오.pdf';
+const pdf = '/assets/portfolio/park-sihyeon-portfolio.pdf';
 ---
-<BaseLayout title="박시현 · 포트폴리오" description="문제를 측정 가능한 기준으로 정의하고, 평가셋과 계측 도구로 AI 시스템의 설계 판단을 검증한 박시현의 프로젝트를 소개합니다.">
-  <div class="page pf">
-    <header class="pf-head">
-      <img class="pf-photo" src="/images/profile.jpg" alt="박시현 증명사진" width="480" height="617" decoding="async" />
-      <div class="pf-head-text">
-        <p class="pf-name">박시현</p>
-        <h1>문제를 측정 가능한 기준으로 정의하고, <br />AI가 현장의 제약 안에서 동작하는지 검증합니다.</h1>
-        <p class="pf-intro">평가셋과 계측 도구를 직접 만들어 설계 판단을 숫자로 확인합니다.</p>
-        <p class="pf-status">SSAFY 15기 (2026.12 수료 예정) · 경희대학교 생체의공학과</p>
-        <div class="pf-contact">
-          <a href={`mailto:${SITE.links.email}`}><Mail size={16} stroke-width={2} absoluteStrokeWidth />{SITE.links.email}</a>
-          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={15} stroke-width={2} absoluteStrokeWidth /></a>
-          <button type="button" id="portfolio-print"><Printer size={15} stroke-width={2} absoluteStrokeWidth />PDF로 저장</button>
+<BaseLayout title="박시현 포트폴리오" description="문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.">
+  <article class="page pf">
+    <header class="about">
+      <p class="kicker">ABOUT ME</p>
+      <div class="who">
+        <img src="/images/profile.jpg" alt="박시현" width="480" height="617" />
+        <div>
+          <h1>박시현</h1>
+          <p class="en">Sihyeon Park</p>
+          <ul class="contacts">
+            <li>010-5655-3563</li>
+            <li>kiddo.psh@gmail.com</li>
+            <li>github.com/kiddo-psh</li>
+            <li>kiddo-psh.github.io</li>
+          </ul>
+          <p class="pdf-link"><a href={pdf} download="박시현_포트폴리오.pdf">포트폴리오 PDF 다운로드</a></p>
         </div>
       </div>
+
+      <section>
+        <h2>한 줄 소개</h2>
+        <p class="lead">문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.</p>
+      </section>
+
+      <section>
+        <h2>자기소개</h2>
+        <p>SSAFY 15기에서 세 프로젝트의 팀장을 맡았습니다. 판정 기준과 평가 방법을 결과를 보기 전에 정하고, 재현과 측정으로 확인한 뒤 다음 단계로 넘어갑니다. 팀원 각자가 자기 기능을 설명하고 실패까지 점검하는 팀을 만들고 싶습니다.</p>
+      </section>
+
+      <section>
+        <h2>학력 · 교육</h2>
+        <dl class="rows">
+          <div>
+            <dt>2026.01 ~ 2026.12</dt>
+            <dd>
+              <strong>삼성 청년 SW·AI 아카데미(SSAFY) 15기</strong>
+              <span>부울경 · Java 트랙 1,600시간</span>
+            </dd>
+          </div>
+          <div>
+            <dt>2018.03 ~ 2024.02</dt>
+            <dd>
+              <strong>경희대학교 생체의공학과</strong>
+              <span>학점 3.91 / 4.5</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>수상 · 자격</h2>
+        <div class="split">
+          <ul class="plain">
+            <li><span class="when">2026.10</span>SSAFY 2학기 특화 프로젝트 우수상 (1등)</li>
+            <li><span class="when">2026.08</span>SSAFY 2학기 공통 프로젝트 우수상 (2등)</li>
+            <li><span class="when">2026.06</span>SSAFY 1학기 관통 프로젝트 최우수상 (1등)</li>
+            <li><span class="when">2026.06</span>SSAFY 1학기 성적우수상 (25명 중 2등)</li>
+          </ul>
+          <ul class="plain">
+            <li><span class="when">2026.09</span>정보처리기사</li>
+            <li><span class="when">2026.06</span>SQL 개발자(SQLD)</li>
+            <li><span class="when">2026.06</span>데이터분석 준전문가(ADsP)</li>
+            <li><span class="when">2026.03</span>삼성 SW 역량테스트 B형</li>
+            <li><span class="when">2025.09</span>OPIc 영어 IH</li>
+          </ul>
+        </div>
+      </section>
     </header>
 
-    <section class="pf-section pdf-deck" aria-labelledby="pdf-title">
-      <h2 id="pdf-title" class="pf-label">포트폴리오 PDF</h2>
-      <p class="pdf-lead">가로 슬라이드 13장입니다.</p>
-      <div class="pdf-actions">
-        <a class="pdf-btn" href={portfolioPdf} target="_blank" rel="noopener noreferrer">포트폴리오 PDF 보기<ArrowUpRight size={15} stroke-width={2} absoluteStrokeWidth /></a>
-        <a class="pdf-btn" href={portfolioPdf} download={portfolioPdfName}>다운로드<Download size={15} stroke-width={2} absoluteStrokeWidth /></a>
+    <section class="block" id="skills">
+      <p class="kicker">SKILLS</p>
+      <h2>기술 스택</h2>
+      <ul class="legend">
+        <li><b>능숙</b> 혼자서 기능 구현</li>
+        <li><b>활용</b> 자료를 찾아보며 구현</li>
+        <li><b>학습</b> 학습 · 간단히 사용</li>
+      </ul>
+      <div class="skill-table">
+        <div class="skill head">
+          <span>기술</span>
+          <span>수준</span>
+          <span>어디까지 써 봤나 (근거 프로젝트)</span>
+        </div>
+        <div class="skill"><span>Python</span><span class="lv">능숙</span><span>꾸기 학습 · 평가 코드와 추론 서버, 주차바로 엣지 판정 파이프라인</span></div>
+        <div class="skill"><span>Java · Spring Boot</span><span class="lv">능숙</span><span>feelm 계정 · 인증 API 전체</span></div>
+        <div class="skill"><span>PyTorch · 비전 모델</span><span class="lv">활용</span><span>꾸기 음식 탐지 · 분류 모델, 주차바로 차량 탐지 모델 학습</span></div>
+        <div class="skill"><span>모델 경량화 · 서빙</span><span class="lv">활용</span><span>꾸기 CPU 서빙용 INT8 변환, 주차바로 Jetson용 TensorRT 전환</span></div>
+        <div class="skill"><span>LLM · RAG</span><span class="lv">활용</span><span>꾸기 영양 채팅의 검색 · 생성 · 출력 검증</span></div>
+        <div class="skill"><span>PostgreSQL · Redis</span><span class="lv">활용</span><span>feelm 계정 데이터와 토큰 · 요청 제한 저장</span></div>
+        <div class="skill"><span>테스트</span><span class="lv">활용</span><span>feelm 백엔드 통합 테스트와 화면 단위 테스트</span></div>
+        <div class="skill"><span>React · TypeScript</span><span class="lv">활용</span><span>feelm 화면과 API 연동</span></div>
+        <div class="skill"><span>Jira · GitLab</span><span class="lv">활용</span><span>꾸기 · 주차바로 스프린트 운영, 꾸기 저장소 MR 검사</span></div>
       </div>
-      <div class="pdf-shell">
-        <div class="pdf-embed">
-          <object data={`${portfolioPdf}#view=FitH&navpanes=0`} type="application/pdf" aria-label="박시현 포트폴리오 PDF">
-            <iframe src={`${portfolioPdf}#view=FitH&navpanes=0`} title="박시현 포트폴리오 PDF">
-              <p class="pdf-fallback">이 브라우저에서는 PDF를 이 페이지 안에 표시할 수 없습니다. <a href={portfolioPdf} target="_blank" rel="noopener noreferrer">포트폴리오 PDF 보기</a> 또는 <a href={portfolioPdf} download={portfolioPdfName}>다운로드</a>를 이용해 주세요.</p>
-            </iframe>
-          </object>
+    </section>
+
+    <section class="block project" id="kkugi">
+      <h2>음식 사진으로 식단을 기록하는 AI 건강 코치</h2>
+      <p class="pname">꾸기</p>
+      <p class="meta">SSAFY 2학기 자율 프로젝트 · 2026.10.03 ~ 2026.11.18</p>
+
+      <div class="shots">
+        <img class="screen" src="/images/portfolio/kkugi-record.jpg" width="540" height="1200" alt="꾸기 식단 기록 화면" decoding="async" />
+        <img class="screen" src="/images/portfolio/kkugi-home.jpg" width="432" height="960" alt="꾸기 홈 화면" decoding="async" />
+      </div>
+
+      <div class="sub">
+        <div class="head-row">
+          <h3>담당 역할</h3>
+          <p>참여 인원 6명</p>
+        </div>
+        <ul class="roles">
+          <li><strong>AI</strong><span>음식 사진 인식 모델 · 영양 RAG 채팅의 학습·평가·서빙</span></li>
+          <li><strong>팀장</strong><span>Jira 보드와 스프린트 관리 · 저장소의 협업 규칙</span></li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3>결과와 배운 점</h3>
+        <dl class="facts">
+          <div><dt>결과</dt><dd>운영 지연 p95 6.74초로 요구 10초 안에 들어왔다.</dd></div>
+          <div><dt>배운 점</dt><dd>공개 데이터 점수는 실제 성능을 말해 주지 않는다. 학습에 쓰지 않은 실제 사진으로 따로 평가해야 한다.</dd></div>
+        </dl>
+      </div>
+
+      <div class="sub">
+        <h3>AI 활용 · 검증</h3>
+        <dl class="facts">
+          <div><dt>구현</dt><dd>AI 코딩 도구(Codex · Claude Code)로 구현하고, 플랜 승인과 DB 마이그레이션 · CI 같은 보호 경로 확인은 직접 했다.</dd></div>
+          <div><dt>검증</dt><dd>구현과 분리된 리뷰 세션이 리뷰 261개에서 결함 230건을 확정해 고쳤다. RAG는 질문과 정답을 먼저 봉인하고 채점했다.</dd></div>
+        </dl>
+      </div>
+
+      <div class="sub">
+        <div class="head-row">
+          <h3>서비스 구조</h3>
+          <p>앱은 백엔드만, 백엔드가 추론 서버를 호출</p>
+        </div>
+        <div class="arch">
+          <div class="chain">
+            <span class="node">Android 앱</span>
+            <span class="arr" aria-hidden="true">→</span>
+            <span class="node">Spring 백엔드</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </div>
+          <div class="server owned">
+            <p class="server-title">FastAPI 추론 서버 · ONNX Runtime CPU (2 vCPU)</p>
+            <div class="lane">
+              <span class="lane-name">사진 인식</span>
+              <div class="lane-body">
+                <span class="node"><b>OWL-ViT B/32</b><small>음식 영역 최대 5개</small></span>
+                <span class="arr" aria-hidden="true">→</span>
+                <span class="node"><b>ConvNeXt-Base INT8</b><small>영역마다 후보 3개</small></span>
+              </div>
+            </div>
+            <div class="lane">
+              <span class="lane-name">영양 채팅</span>
+              <div class="lane-body">
+                <span class="node"><b>E5 검색</b><small>영양 문서</small></span>
+                <span class="arr" aria-hidden="true">→</span>
+                <span class="node"><b>OpenAI API</b><small>답변 생성</small></span>
+                <span class="arr" aria-hidden="true">→</span>
+                <span class="node"><b>코드 검증</b><small>출력 검사</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="chain">
+            <span class="node owned"><b>학습 · 평가</b><small>H200 GPU</small></span>
+            <span class="arr" aria-hidden="true">→</span>
+            <span class="node owned"><b>MLflow 레지스트리</b><small>사람 승인 후 운영 반영</small></span>
+            <span class="arr" aria-hidden="true">→</span>
+            <span class="node ghost">추론 서버</span>
+          </div>
+          <p class="legend-own"><i></i>내가 맡은 부분</p>
         </div>
       </div>
-      <p class="pdf-mobile-note">휴대폰에서는 슬라이드를 페이지 안에 열기 어렵습니다. 위 버튼으로 보거나 받아 주세요.</p>
-    </section>
 
-    <section class="pf-section" aria-labelledby="highlights-title">
-      <h2 id="highlights-title" class="pf-label">대표 성과</h2>
-      <ul class="highlights">
-        {highlights.map(h => (
-          <li><a href={h.href}><span class="h-label">{h.label}</span><strong>{h.value}</strong><span class="h-from">{h.from}</span></a></li>
-        ))}
-      </ul>
-    </section>
+      <div class="sub">
+        <h3>이 기술을 고른 이유</h3>
+        <ul class="reasons">
+          <li>
+            <h4>OWL-ViT B/32</h4>
+            <p>학습 없이 텍스트 쿼리로 음식 영역을 찾는다. 실험용 OWLv2는 p95 10.02초라 0.82초인 B/32로</p>
+          </li>
+          <li>
+            <h4>ConvNeXt (CLIP 사전학습)</h4>
+            <p>구조 · 해상도 비교(50클래스)에서 ConvNeXt 384px가 top-1 94.7%로 1위</p>
+          </li>
+          <li>
+            <h4>ONNX Runtime · 동적 INT8</h4>
+            <p>운영 서버에 GPU가 없고, 서버에 PyTorch를 넣지 않기 위해</p>
+          </li>
+          <li>
+            <h4>MLflow</h4>
+            <p>모델 버전과 운영 반영 단계를 한곳에서 관리하기 위해</p>
+          </li>
+          <li>
+            <h4>E5 임베딩 (ONNX)</h4>
+            <p>변환 전후 상위 5개 검색 결과가 27개 입력에서 모두 같았다</p>
+          </li>
+          <li>
+            <h4>호스팅 LLM 1회 호출</h4>
+            <p>처음 연결한 로컬 LLM은 응답에 약 90초가 걸리고 품질 기준에도 못 미쳤다</p>
+          </li>
+          <li>
+            <h4>코드 검증</h4>
+            <p>큰 모델 · 추론 강도 · 퓨샷 예시를 써 봐도 오판이 줄지 않았다</p>
+          </li>
+        </ul>
+      </div>
 
-    <section class="pf-section" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="pf-label">프로젝트</h2>
-      <ul class="list">
-        {cases.map(p => (
-          <li><ListRow href={`#${p.id}`} title={p.title} meta={p.summary} mark={glyph(p.title)} logo={p.logo} /></li>
-        ))}
-      </ul>
+      <div class="sub">
+        <h3>인식 예시</h3>
+        <div class="pair">
+          <figure>
+            <img class="screen" src="/images/portfolio/kkugi-original.jpg" width="600" height="800" alt="원본" decoding="async" />
+            <figcaption>원본</figcaption>
+          </figure>
+          <figure>
+            <img class="screen" src="/images/portfolio/kkugi-detected.jpg" width="600" height="800" alt="탐지 결과" decoding="async" />
+            <figcaption>탐지 결과</figcaption>
+          </figure>
+        </div>
+      </div>
 
-      {cases.map(p => (
-        <article class="case" id={p.id} aria-labelledby={`${p.id}-title`}>
-          <header class="case-head">
-            <h3 id={`${p.id}-title`}><span class="case-num">{p.number}</span>{p.title}</h3>
-            <span class="case-date">{p.period}</span>
-          </header>
+      <div class="sub">
+        <h3>성능 수치</h3>
+        <ul class="stats">
+          <li>
+            <strong>96.6%</strong>
+            <span>검증 top-5 <em>정답 박스</em></span>
+            <small>13,971장 · top-1 85.9%</small>
+          </li>
+          <li>
+            <strong>73.0%</strong>
+            <span>음식 탐지율 <em>최종 테스트</em></span>
+            <small>569 / 779개 탐지</small>
+          </li>
+          <li>
+            <strong>59.1%</strong>
+            <span>탐지 음식 top-3 <em>최종 테스트</em></span>
+            <small>336 / 569개 정답</small>
+          </li>
+          <li>
+            <strong>43.1%</strong>
+            <span>끝단 top-3 <em>주 지표</em></span>
+            <small>336 / 779개 · 탐지 × 분류</small>
+          </li>
+        </ul>
+      </div>
 
-          <p class="case-summary">{p.summary}</p>
-          <p class="case-meta"><span>{p.team}</span>{p.award && <span class="case-award">{p.award}</span>}</p>
+      <div class="sub">
+        <h3>학습 흐름</h3>
+        <div class="flow">
+          <article><b>데이터</b><span>AI Hub 3종</span><span>919,619장</span></article>
+          <span class="arr" aria-hidden="true">→</span>
+          <article><b>OWL-ViT B/32</b><span>여백 10%를 두고</span><span>음식 영역 크롭</span></article>
+          <span class="arr" aria-hidden="true">→</span>
+          <article><b>ConvNeXt-Base</b><span>1,020종 분류 학습</span><span>접시별 음식으로</span><span>미세조정</span></article>
+          <span class="arr" aria-hidden="true">→</span>
+          <article><b>INT8 변환</b><span>ONNX로 내보내</span><span>동적 양자화</span></article>
+        </div>
+      </div>
 
-          <ul class="roles">{p.roles.map(r => <li>{r}</li>)}</ul>
+      <div class="sub chat-block">
+        <figure class="chat">
+          <img class="screen" src="/images/portfolio/kkugi-chat.jpg" width="460" height="545" alt="꾸기에게 묻기 대화" decoding="async" />
+          <img class="screen" src="/images/portfolio/kkugi-chat-input.jpg" width="460" height="105" alt="무엇이든 물어보세요 입력창" decoding="async" />
+          <figcaption>개인화 답변 · 인젝션 방어</figcaption>
+        </figure>
+        <div>
+          <h3>성능 수치</h3>
+          <ul class="stats">
+            <li>
+              <strong>45/48</strong>
+              <span>답변 품질 <em>개인화 이전</em></span>
+              <small>독립 48문항 · 안전 위반 0건</small>
+            </li>
+            <li>
+              <strong>0/66</strong>
+              <span>허위 인용</span>
+              <small>같은 평가의 인용 66개 중</small>
+            </li>
+            <li>
+              <strong>2.79초</strong>
+              <span>응답 중앙값 <em>로컬</em></span>
+              <small>p95 3.82초</small>
+            </li>
+            <li>
+              <strong>27/29</strong>
+              <span>질문 라우팅 <em>홀드아웃</em></span>
+              <small>LLM 분류기는 23/29</small>
+            </li>
+          </ul>
+          <h3 class="after">답변 흐름</h3>
+          <ol class="steps">
+            <li>
+              <strong>질문 라우팅</strong>
+              <span>질문 임베딩</span>
+              <span>회원 기록 조회 기간 판단</span>
+            </li>
+            <li>
+              <strong>회원 기록 요약</strong>
+              <span>식단 · 운동 기록 요약만 전달</span>
+              <span>식별자 · 사진 · 메모는 보내지 않음</span>
+            </li>
+            <li>
+              <strong>문서 검색</strong>
+              <span>공개 영양 문서 30개 중</span>
+              <span>유사도 0.857 이상 최대 3개</span>
+            </li>
+            <li>
+              <strong>답변 생성</strong>
+              <span>LLM이 답을 쓰고</span>
+              <span>근거 문장은 원문 그대로 인용</span>
+            </li>
+            <li>
+              <strong>출력 검증</strong>
+              <span>수치 · 단위 · 인용 · 계산을 코드로 검사</span>
+              <span>불일치는 한 번만 고쳐 쓰기</span>
+            </li>
+          </ol>
+        </div>
+      </div>
 
-          <dl class="metrics">
-            {p.metrics.map(m => (
-              <div><dt>{m.label}</dt><dd class="m-value">{m.value}</dd>{m.note && <dd class="m-note">{m.note}</dd>}</div>
-            ))}
+      <div class="sub">
+        <h3>트러블슈팅</h3>
+        <article class="card">
+          <h4><span>비전</span>여러 음식이 담긴 사진을 맞히지 못했다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>공개 데이터에서는 정확하던 분류기가 실제 구내식당 사진 860장에서 사진 전체 top-1 10% 안팎이었다.</dd></div>
+            <div><dt>원인</dt><dd>한 장에 음식이 여러 개였고, 학습(정답 박스 크롭)과 서빙(탐지기 크롭)의 입력이 달랐다.</dd></div>
+            <div><dt>해결</dt><dd>음식 영역을 먼저 잘라 분류하고, 학습 표본의 25%를 탐지기 박스로 잘라 다시 미세조정했다.</dd></div>
+            <div><dt>결과</dt><dd>가장 큰 접시만 잘라도 top-1이 13.1%에서 25.9%로, 탐지 크롭 top-5는 95.0%에서 96.0%로 올랐다.</dd></div>
           </dl>
-
-          {p.figure && (
-            <figure class="case-figure">
-              {/* 도해 SVG는 인라인으로 심어야 사이트 테마 토글을 따른다 */}
-              {p.figure.src.endsWith('.svg')
-                ? <div class="svg-wrap" set:html={inlineSvg(p.figure.src)} />
-                : <a href={p.figure.src} aria-label={`${p.title} 이미지 원본 보기`}><img src={p.figure.src} srcset={p.figure.srcset} sizes="(max-width:860px) 90vw, 800px" width={p.figure.width} height={p.figure.height} alt={p.figure.alt} loading="lazy" decoding="async" /></a>}
-              {p.figure.caption && <figcaption>{p.figure.caption}</figcaption>}
-            </figure>
-          )}
-
-          <h4 class="sol-heading">기술적 문제 해결</h4>
-          {p.solutions.map((s, i) => (
-            <section class="sol">
-              <h5><span>{i + 1})</span>{s.title}</h5>
-              <dl class="sar">
-                <div><dt>상황</dt><dd>{s.situation}</dd></div>
-                <div><dt>해결</dt><dd><ul>{s.actions.map(a => <li set:html={rich(a)} />)}</ul></dd></div>
-                <div><dt>성과</dt><dd>
-                  <ul>{s.results.map(r => <li set:html={rich(r)} />)}</ul>
-                  {s.compare && (() => {
-                    const max = Math.max(...s.compare.rows.map(r => r.before));
-                    return (
-                      <figure class="compare" aria-label={s.compare.caption}>
-                        <figcaption>{s.compare.caption}<span><i class="k-before" />전 <i class="k-after" />후</span></figcaption>
-                        {s.compare.rows.map(r => (
-                          <div class="cmp-row">
-                            <span class="cmp-label">{r.label}</span>
-                            <div class="cmp-bars">
-                              <div class="bar before" style={`width:${pct(r.before, max)}`}><b>{r.before}{s.compare!.unit}</b></div>
-                              <div class="bar after" style={`width:${pct(r.after, max)}`}><b>{r.after}{s.compare!.unit}</b></div>
-                            </div>
-                          </div>
-                        ))}
-                      </figure>
-                    );
-                  })()}
-                </dd></div>
-              </dl>
-            </section>
-          ))}
-
-          <footer class="case-foot">
-            <p class="boundary">※ {p.boundary}</p>
-            <span class="case-links">
-              {p.links.map(l => l.external
-                ? <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<ArrowUpRight size={15} stroke-width={2} absoluteStrokeWidth /></a>
-                : <a href={l.href}>{l.label}<ArrowRight size={15} stroke-width={2} absoluteStrokeWidth /></a>)}
-            </span>
-          </footer>
         </article>
-      ))}
+        <article class="card">
+          <h4><span>비전</span>INT8로 바꾸자 오히려 느려졌다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>기본 설정대로 Conv까지 양자화하자 fp32보다 느려졌다.</dd></div>
+            <div><dt>원인</dt><dd>depthwise Conv가 더 느린 연산자로 바뀌었다.</dd></div>
+            <div><dt>해결</dt><dd>양자화를 MatMul 가중치로 한정했다.</dd></div>
+            <div><dt>결과</dt><dd>p95가 1.39초에서 0.96초로 줄어 1초 조건을 맞췄다. top-1 손실은 0.09%p.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>RAG</span>근거에 답이 없는데도 답했다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>근거에 없는 수치를 물어도 LLM이 일반 설명으로 답을 지어냈다.</dd></div>
+            <div><dt>원인</dt><dd>모델 · 추론 설정 · 지침을 바꿔도 12문항 중 10개까지만 막혀, 모델 쪽 변경으로는 풀리지 않았다.</dd></div>
+            <div><dt>해결</dt><dd>생성 전에 코드가 질문을 먼저 보고, 근거에 수치가 없으면 필요한 입력을 사용자에게 요청하게 했다.</dd></div>
+            <div><dt>결과</dt><dd>저장된 응답에 다시 적용하자 24/36에서 36/36이 됐다.</dd></div>
+          </dl>
+        </article>
+      </div>
     </section>
 
-    <section class="pf-section" aria-labelledby="others-title">
-      <h2 id="others-title" class="pf-label">기타 프로젝트</h2>
-      <dl class="rows">
-        {otherProjects.map(o => <div><dt>{o.period}</dt><dd><a href={o.href}><strong>{o.title}</strong></a> · {o.text}{o.award && ` · ${o.award}`}</dd></div>)}
-      </dl>
-    </section>
+    <section class="block project" id="baro">
+      <h2>주차 위반 감지부터 이동 확인까지 잇는 AI 주차 관리</h2>
+      <p class="pname">주차바로</p>
+      <p class="meta">SSAFY 2학기 공통 프로젝트 · 2026.07.06 ~ 2026.08.14 · 우수상 (2등)</p>
 
-    <section class="pf-section" aria-labelledby="skills-title">
-      <h2 id="skills-title" class="pf-label">기술</h2>
-      <dl class="rows">
-        {skills.map(s => <div><dt>{s.k}</dt><dd>{s.v}</dd></div>)}
-      </dl>
-    </section>
+      <div class="stack">
+        <img class="screen" src="/images/portfolio/baro-zones.jpg" width="1280" height="720" alt="주차 구역과 차량 탐지가 표시된 화면" decoding="async" />
+        <img class="screen" src="/images/portfolio/baro-architecture.jpg" width="1600" height="989" alt="주차바로 구성 그림" decoding="async" />
+      </div>
 
-    <section class="pf-section" aria-labelledby="edu-title">
-      <h2 id="edu-title" class="pf-label">교육</h2>
-      <dl class="rows">
-        {education.map(e => <div><dt>{e.date}</dt><dd><strong>{e.title}</strong> · {e.text}</dd></div>)}
-      </dl>
-    </section>
+      <div class="sub">
+        <div class="head-row">
+          <h3>담당 역할</h3>
+          <p>참여 인원 7명</p>
+        </div>
+        <ul class="roles">
+          <li>
+            <strong>스크럼 마스터</strong>
+            <span>일일 스크럼 · Jira로 7인 팀 진행</span>
+            <span>재작업 뒤 구현 전 Spec · Plan 합의를 팀 절차로</span>
+          </li>
+          <li><strong>AI</strong><span>엣지 장치의 위반 판정과 그 기준 · 속도 검증</span></li>
+          <li><strong>시연 · 학습</strong><span>시연 화면과 차량 탐지 모델</span></li>
+        </ul>
+      </div>
 
-    <div class="pf-split">
-      <section class="pf-section" aria-labelledby="awards-title">
-        <h2 id="awards-title" class="pf-label">수상</h2>
-        <dl class="rows compact">
-          {awards.map(a => <div><dt>{a.date}</dt><dd>{a.text}</dd></div>)}
+      <div class="sub">
+        <h3>사용 기술</h3>
+        <dl class="tech">
+          <div><dt>Jetson Orin Nano</dt><dd>천장 카메라 옆에서 영상을 바로 처리</dd></div>
+          <div><dt>YOLOv8s · ByteTrack</dt><dd>차량 탐지와 추적</dd></div>
+          <div><dt>TensorRT FP16</dt><dd>Jetson에서 빠르게 돌도록 변환</dd></div>
+          <div><dt>SQLite outbox</dt><dd>사건을 먼저 저장하고 재시도 전송</dd></div>
+          <div><dt>FastAPI · OpenCV</dt><dd>판정 서버와 영상 처리</dd></div>
         </dl>
-      </section>
-      <section class="pf-section" aria-labelledby="cert-title">
-        <h2 id="cert-title" class="pf-label">자격·어학</h2>
-        <dl class="rows compact">
-          {certificates.map(c => <div><dt>{c.date}</dt><dd>{c.text}</dd></div>)}
-        </dl>
-      </section>
-    </div>
+      </div>
 
-    <footer class="pf-end">
-      <a href={`mailto:${SITE.links.email}`}><Mail size={16} stroke-width={2} absoluteStrokeWidth />{SITE.links.email}</a>
-      <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={15} stroke-width={2} absoluteStrokeWidth /></a>
-    </footer>
-  </div>
+      <div class="sub">
+        <h3>트러블슈팅</h3>
+        <article class="card">
+          <h4><span>판정</span>위반 확인 시간에 근거가 없었다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>잠깐 스친 차, 잠깐 가려진 차까지 위반으로 볼 위험이 있었다.</dd></div>
+            <div><dt>원인</dt><dd>구역에 들어온 순간 위반으로 세면, 전용 구역 방문 63건 중 56건이 오탐이었다.</dd></div>
+            <div><dt>해결</dt><dd>파일럿 영상 3편 23,713프레임을 리플레이해 확인 시간을 실측했다.</dd></div>
+            <div><dt>결과</dt><dd>진입 1초에서 오탐 0건, 이탈 5초는 최대 재진입 간격 4.067초 위로 정했다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>판정</span>이중주차가 위반으로 계산되지 않았다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>큰 차가 상대 주차면을 다 덮어도 겹침 비율이 7.1%였다.</dd></div>
+            <div><dt>원인</dt><dd>박스 겹침 비율로 판정했는데, 분모가 가해 차량 박스였다.</dd></div>
+            <div><dt>해결</dt><dd>상대 주차면을 침범했는지로 바꾸고 분모를 주차면 면적으로 했다.</dd></div>
+            <div><dt>결과</dt><dd>같은 시나리오 테스트에서 100%로 계산됐다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>성능</span>실시간 판정이 느렸다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>Jetson에서 프레임당 154ms였고, 어느 단계가 느린지 근거가 없었다.</dd></div>
+            <div><dt>원인</dt><dd>디코드 · 왜곡 보정 · 추론 · 추적 · 정규화 · 인코딩을 단계별로 재 보니 추론이 84%였다.</dd></div>
+            <div><dt>해결</dt><dd>Jetson용 TensorRT FP16 엔진(입력 384×640)으로 바꿨다.</dd></div>
+            <div><dt>결과</dt><dd>6.5 → 15 FPS, 프레임당 154 → 67ms로 줄었다.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="block project" id="feelm">
+      <h2>감상 기록은 필름으로, 취향은 팝콘 맛으로 보여 주는 영화 추천 서비스</h2>
+      <p class="pname">feelm</p>
+      <p class="meta">SSAFY 2학기 특화 프로젝트 · 2026.08.26 ~ 2026.10.01 · 우수상 (1등)</p>
+
+      <div class="shots">
+        <img class="screen" src="/images/portfolio/feelm-films.jpg" width="824" height="1830" alt="feelm 필름 화면" decoding="async" />
+        <img class="screen" src="/images/portfolio/feelm-taste.jpg" width="824" height="1830" alt="feelm 취향 화면" decoding="async" />
+      </div>
+
+      <div class="sub">
+        <div class="head-row">
+          <h3>담당 역할</h3>
+          <p>참여 인원 7명</p>
+        </div>
+        <ul class="roles">
+          <li><strong>팀장</strong><span>7인 팀 운영 · 요구사항 · API 명세 · ERD 정리</span></li>
+          <li><strong>계정 · 인증 백엔드</strong><span>가입 · 로그인 · 소셜 로그인 · 재설정 · 차단 · 탈퇴</span></li>
+          <li><strong>화면 연동</strong><span>공통 HTTP 클라이언트 · 인증 세션, 실제 API 연결</span></li>
+          <li><strong>취향 리포트</strong><span>캐릭터 카드 16종, 판정 규칙부터 그림까지</span></li>
+          <li><strong>검증 · QA</strong><span>통합 전 QA 진행</span></li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3>사용 기술</h3>
+        <dl class="tech">
+          <div><dt>Java 21 · Spring Boot</dt><dd>계정 · 인증 · 온보딩 백엔드</dd></div>
+          <div><dt>Spring Security · JWT</dt><dd>로그인 세션과 토큰 재발급</dd></div>
+          <div><dt>PostgreSQL · Redis</dt><dd>계정 데이터, 리프레시 토큰 · 인증 코드 · 요청 제한</dd></div>
+          <div><dt>React · TypeScript</dt><dd>프론트엔드 화면</dd></div>
+        </dl>
+      </div>
+
+      <div class="sub">
+        <h3>트러블슈팅</h3>
+        <article class="card">
+          <h4><span>인증</span>메일 발송 제한이 정상 메일까지 막았다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>메일을 보내지 않은 요청에도 발송 예산이 줄어, 정상 메일이 막혔다.</dd></div>
+            <div><dt>원인</dt><dd>전체 상한이 실제 발송 수가 아니라 요청 수를 셌다.</dd></div>
+            <div><dt>해결</dt><dd>이메일 간격 · IP · 전체 발송량 세 축으로 나누고, 전체 상한은 실제 발송 수로 셌다.</dd></div>
+            <div><dt>결과</dt><dd>상한 3 검증에서 가입 5번이 모두 성공했고, 메일은 3통에서 멈췄다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>인증</span>비밀번호를 바꿔도 옛 재설정 링크가 유효했다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>먼저 받은 링크로 바뀐 비밀번호를 다시 덮어쓸 틈이 있었다.</dd></div>
+            <div><dt>원인</dt><dd>재설정 링크는 최대 30분 유효했고, 비밀번호를 바꿔도 남은 토큰이 그대로였다.</dd></div>
+            <div><dt>해결</dt><dd>비밀번호를 바꾸면 쓰지 않은 재설정 토큰을 모두 무효화했다.</dd></div>
+            <div><dt>결과</dt><dd>발급과 무효화가 겹치는 경합까지 한 줄로 세워 닫았다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>인증</span>탈퇴와 재설정이 서로를 기다릴 수 있었다</h4>
+          <dl class="facts">
+            <div><dt>문제</dt><dd>탈퇴와 재설정이 동시에 들어오면 교착이 생길 수 있었다.</dd></div>
+            <div><dt>원인</dt><dd>탈퇴는 계정 잠금 → 토큰 삭제, 재설정은 그 반대 순서였다.</dd></div>
+            <div><dt>해결</dt><dd>탈퇴를 본인 확인 → 익명화 → 토큰 폐기 → 정리 → 파티 제외 다섯 단계로 나눴다.</dd></div>
+            <div><dt>결과</dt><dd>재설정과 동시에 요청을 보내 수동으로 확인했다. 자동 동시성 테스트는 프로필 수정 · 중복 탈퇴 경합을 본다.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="sub">
+        <h3>층위별로 나눈 검증</h3>
+        <ul class="layers">
+          <li>
+            <h4>화면</h4>
+            <p class="layer-name">Vitest + Testing Library</p>
+            <p>무엇이 어디에 그려지고 동작이 그대로인지 고정</p>
+          </li>
+          <li>
+            <h4>백엔드</h4>
+            <p class="layer-name">Testcontainers</p>
+            <p>실제 PostgreSQL 컨테이너 위에서 API 계약 테스트</p>
+          </li>
+          <li>
+            <h4>화면 → API → DB</h4>
+            <p class="layer-name">로컬 백엔드 + 브라우저</p>
+            <p>자동 테스트가 못 덮는 흐름을 직접 걸어 보고 기록</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <div class="head-row">
+          <h3>수동 검증 기록 한 건의 흐름</h3>
+          <p>직접 쓴 화면 검증 기록 19건</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <strong>조건 정리</strong>
+            <span>토큰 수명 · 백엔드 장애 · 다중 탭 · 두 계정처럼 자동화가 어려운 조건을 먼저 적는다.</span>
+          </li>
+          <li>
+            <strong>조건 만들기</strong>
+            <span>토큰 수명을 40초로 띄우고, 백엔드를 내렸다 올리고, 계정 두 개를 준비한다.</span>
+          </li>
+          <li>
+            <strong>걸어 보기</strong>
+            <span>새로고침 없이 화면 안에서 이동하며 네트워크 탭으로 요청 · 응답을 본다.</span>
+          </li>
+          <li>
+            <strong>결함 처리</strong>
+            <span>Jira로 넘기고, 고친 뒤 수정 전후를 같은 절차로 다시 확인한다.</span>
+          </li>
+          <li>
+            <strong>한계 명시</strong>
+            <span>로컬 결과임을 밝히고, 배포 환경처럼 남은 검증을 기록에 적는다.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <div class="head-row">
+          <h3>QA 진행</h3>
+          <p>통합 전 QA · 통합 테스트, 실패하면 병합 보류</p>
+        </div>
+        <article class="card">
+          <h4><span>QA</span>여정 QA 관측을 재현했다</h4>
+          <dl class="facts">
+            <div><dt>관측</dt><dd>여정 QA에서 “평가 한 건에 팝콘이 두 알” 늘었다는 관측이 나왔다.</dd></div>
+            <div><dt>재현</dt><dd>계약을 확인하고, 배포 DB를 읽기 전용으로 조회하고, 저장 요청을 지연시켜 +2알 경로를 로컬에서 재현했다.</dd></div>
+            <div><dt>결과</dt><dd>21초 간격으로 저장된 평가 두 건이라 화면 결함은 아니었다. 그래도 화면이 저장 뒤 실측을 읽게 고쳤다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>E2E</span>장애 회복을 화면 안에서 확인했다</h4>
+          <dl class="facts">
+            <div><dt>방법</dt><dd>토큰 재발급 도중 백엔드를 내렸다 올렸다.</dd></div>
+            <div><dt>발견</dt><dd>재발급이 5xx를 받으면 세션이 끝나, 백엔드가 살아나도 돌아오지 못했다.</dd></div>
+            <div><dt>결과</dt><dd>Jira로 넘겨 고쳤다.</dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <h4><span>반응형</span>PC 시안을 폭 단계별로 확인했다</h4>
+          <dl class="facts">
+            <div><dt>방법</dt><dd>고정 응답으로 화면을 띄우고 412 ~ 1440px 폭 단계별로 캡처했다.</dd></div>
+            <div><dt>확인</dt><dd>가로 넘침과 겹침을 보고 배치 결함 8건을 고쳤다.</dd></div>
+            <div><dt>결과</dt><dd>test · lint · format · build 자동 검사도 함께 돌렸다.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </article>
 </BaseLayout>
 
-<script>
-  document.getElementById('portfolio-print')?.addEventListener('click', () => window.print());
-</script>
-
 <style>
-  .pf { padding-bottom: 8px; color: var(--text-body); font-size: 1rem; line-height: 1.6; }
-  .pf h1, .pf h2, .pf h3, .pf h4, .pf h5, .pf p, .pf ul, .pf ol, .pf dl, .pf dd, .pf figure { margin: 0; }
-  .pf a:not(.row) {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--link-line);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  .pf {
+    color: var(--text-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    word-break: keep-all;
   }
-  .pf a:not(.row):hover { color: var(--text); text-decoration-color: var(--text); }
-  .pf strong { color: var(--text); font-weight: 600; }
+  .pf h1, .pf h2, .pf h3, .pf h4, .pf p, .pf ul, .pf ol, .pf dl, .pf figure { margin: 0; }
+  .pf h1, .pf h2, .pf h3, .pf h4 { color: var(--text); text-wrap: balance; }
+  .pf p, .pf li, .pf dd { text-wrap: pretty; }
+  .pf strong, .pf b { color: var(--text); font-weight: 600; }
 
-  .pf-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 96px;
-    gap: 28px;
-    align-items: start;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--hair);
+  .kicker {
+    color: var(--text-dim);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
-  .pf-photo { grid-column: 2; grid-row: 1; width: 96px; height: auto; border-radius: 8px; }
-  .pf-head-text { grid-column: 1; grid-row: 1; min-width: 0; }
-  .pf-name { margin-bottom: 8px; color: var(--text); font-size: 1.0625rem; font-weight: 500; }
-  .pf h1 { color: var(--text); font-size: 1.5rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
-  .pf-intro { margin-top: 10px; color: var(--text-body); font-size: 1rem; }
-  .pf-status { margin-top: 6px; color: var(--text-dim); font-size: 0.875rem; }
-  .pf-contact { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: 0.875rem; }
-  #portfolio-print {
-    padding: 0; border: 0; background: none; color: var(--text-dim);
-    font: inherit; font-size: 0.875rem; cursor: pointer;
-    text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px;
-  }
-  #portfolio-print:hover { color: var(--text); text-decoration-color: var(--text); }
-
-  .pdf-lead { margin-top: 14px; color: var(--text-dim); font-size: 0.9375rem; }
-  .pdf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .pf a.pdf-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 6px 14px;
-    border: 1px solid var(--hair);
-    border-radius: 999px;
-    background: var(--bg-elev);
-    color: var(--text);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .pf a.pdf-btn:hover { border-color: var(--text); color: var(--text); text-decoration: none; }
-  .pdf-shell { container-type: inline-size; width: 100%; margin-top: 16px; }
-  .pdf-embed {
-    position: relative;
-    width: 100%;
-    /* 슬라이드는 16:9. 뷰어 툴바 높이만큼 더해야 아래가 잘리지 않는다. */
-    aspect-ratio: 16 / 9;
-    height: calc(100cqi * 9 / 16 + 52px);
-    border: 1px solid var(--hair);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-  }
-  .pdf-embed object,
-  .pdf-embed iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .pdf-fallback { margin: 0; padding: 24px; color: var(--text-body); font-size: 0.9375rem; }
-  .pdf-mobile-note { display: none; margin-top: 10px; color: var(--text-dim); font-size: 0.8125rem; }
-
-  .pf-section { margin-top: var(--section); }
-  .pf-label {
-    margin-bottom: 0 !important;
+  h1 { margin-top: 8px; font-size: 1.75rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
+  .en { margin-top: 2px; color: var(--text-dim); font-size: 0.9375rem; }
+  h2 {
+    margin-top: 40px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--hair);
-    color: var(--text);
     font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
   }
-
-  .highlights { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
-  .highlights li { border-bottom: 1px solid var(--divider); }
-  .pf .highlights a { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0; text-decoration: none; }
-  .pf .highlights a:hover { text-decoration: none; }
-  .h-label { font-size: 0.8125rem; color: var(--text-dim); }
-  .highlights strong { color: var(--text); font-size: 1.0625rem; font-weight: 550; font-variant-numeric: tabular-nums; }
-  .h-from { font-size: 0.8125rem; color: var(--text-dim); }
-
-  .case { padding-top: 64px; scroll-margin-top: 24px; }
-  .case-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: 4px 16px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--hair);
+  .about > section:first-of-type h2 { margin-top: 36px; }
+  h3 { margin-top: 0; font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
+  .lead {
+    margin-top: 16px;
+    color: var(--text);
+    font-size: 1.125rem;
+    font-weight: 550;
+    line-height: 1.5;
+    text-wrap: balance;
   }
-  .case h3 { color: var(--text); font-size: 1.125rem; font-weight: 650; line-height: 1.3; }
-  .case-num { margin-right: 8px; color: var(--text-dim); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .case-date { color: var(--text-dim); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-  .case-summary { color: var(--text); font-size: 1rem; font-weight: 500; line-height: 1.6; }
-  .case-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px !important; color: var(--text-dim); font-size: 0.875rem; }
-  .case-award { color: var(--text); }
+  .about > section > p:not(.lead) { margin-top: 14px; }
 
-  .roles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px !important; }
-  .roles li { color: var(--text-dim); font-size: 0.875rem; }
-
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 20px; margin-top: 18px !important; border-top: 1px solid var(--hair); }
-  .metrics > div { padding: 12px 0; border-bottom: 1px solid var(--divider); }
-  .metrics dt { font-size: 0.8125rem; color: var(--text-dim); }
-  .m-value { color: var(--text); font-size: 1.0625rem; font-weight: 550; line-height: 1.4; font-variant-numeric: tabular-nums; }
-  .m-note { font-size: 0.8125rem; color: var(--text-dim); }
-
-  .case-figure { margin-top: 18px !important; }
-  .case-figure img, .svg-wrap {
-    display: block; width: 100%; border: 1px solid var(--hair); border-radius: 12px; background: #fff;
+  .who {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    margin-top: 18px;
   }
-  .svg-wrap { padding: 8px; }
-  .svg-wrap :global(svg) { display: block; width: 100%; height: auto; }
-  .case-figure figcaption { margin-top: 8px; font-size: 0.8125rem; color: var(--text-dim); }
-
-  .sol-heading {
-    margin-top: 36px !important; padding-top: 16px; border-top: 1px solid var(--hair);
-    color: var(--text); font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
+  .who img { width: 104px; height: auto; border-radius: 8px; }
+  .contacts { list-style: none; margin: 14px 0 0; padding: 0; color: var(--text-dim); font-size: 0.875rem; }
+  .contacts li + li { margin-top: 4px; }
+  .pdf-link { margin-top: 14px; font-size: 0.8125rem; }
+  .pdf-link a {
+    color: var(--text-dim);
+    text-decoration: underline;
+    text-decoration-color: var(--link-line);
+    text-underline-offset: 3px;
   }
-  .sol { margin-top: 20px; }
-  .sol + .sol { padding-top: 20px; border-top: 1px solid var(--divider); }
-  .sol h5 { color: var(--text); font-size: 1rem; font-weight: 650; line-height: 1.3; margin-bottom: 8px !important; }
-  .sol h5 span { color: var(--text-dim); margin-right: 8px; font-weight: 500; }
-  .sar > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 6px 0; }
-  .sar dt { color: var(--text-dim); font-size: 0.875rem; font-weight: 500; }
-  .sar ul { padding-left: 18px; }
-  .sar li + li { margin-top: 4px; }
-  .sar li::marker { color: var(--text-dim); }
+  .pdf-link a:hover { color: var(--text); text-decoration-color: var(--text); }
 
-  .compare { margin-top: 12px !important; max-width: 520px; }
-  .compare figcaption { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 0.8125rem; color: var(--text-dim); }
-  .compare figcaption span { display: inline-flex; align-items: center; gap: 6px; }
-  .compare i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
-  .compare i.k-after { margin-left: 8px; }
-  .k-before, .bar.before { background: #c5c8cc; }
-  .k-after, .bar.after { background: var(--text); }
-  .cmp-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: center; }
-  .cmp-row + .cmp-row { margin-top: 8px; }
-  .cmp-label { font-size: 0.8125rem; color: var(--text-dim); }
-  .cmp-bars { display: grid; gap: 3px; padding-right: 52px; }
-  .bar { position: relative; height: 8px; border-radius: 99px; }
-  .bar b {
-    position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);
-    font-size: 0.75rem; font-weight: 500; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums;
+  .rows > div {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--divider);
   }
-  .bar.after b { color: var(--text); }
-
-  .case-foot {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: 8px 20px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--divider);
-  }
-  .boundary { flex: 1 1 240px; font-size: 0.8125rem; color: var(--text-dim); }
-  .case-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.875rem; }
-
-  .rows > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--divider); }
   .rows > div:last-child { border-bottom: 1px solid var(--divider); }
-  .rows dt { color: var(--text); font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .rows dd { font-size: 0.9375rem; }
-  .rows.compact > div { grid-template-columns: 72px minmax(0, 1fr); }
-  .rows.compact dt { color: var(--text-dim); font-weight: 400; }
-  .pf-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .pf-end {
-    display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 48px; padding-top: 16px;
-    border-top: 1px solid var(--hair); font-size: 0.875rem;
+  .rows dt { color: var(--text-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .rows dd { display: grid; gap: 2px; }
+  .rows dd span { color: var(--text-body); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  .plain { list-style: none; margin: 14px 0 0; padding: 0; }
+  .plain li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--divider);
+    font-size: 0.9375rem;
+  }
+  .plain li:last-child { border-bottom: 1px solid var(--divider); }
+  .when { color: var(--text-dim); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+
+  .block { margin-top: 96px; }
+  .project > h2 { margin-top: 0; }
+  .pname { margin-top: 12px; color: var(--text); font-size: 1.0625rem; font-weight: 550; }
+  .meta { margin-top: 4px; color: var(--text-dim); font-size: 0.875rem; }
+  .sub { margin-top: 48px; }
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+  }
+  .head-row p { color: var(--text-dim); font-size: 0.875rem; text-wrap: pretty; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+  }
+  .legend b { margin-right: 6px; font-weight: 600; }
+
+  .skill-table { margin-top: 8px; }
+  .skill {
+    display: grid;
+    grid-template-columns: minmax(140px, 180px) 52px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--divider);
+    font-size: 0.9375rem;
+  }
+  .skill:last-child { border-bottom: 1px solid var(--divider); }
+  .skill.head {
+    color: var(--text-dim);
+    font-size: 0.8125rem;
+    border-top: 0;
+  }
+  .skill > span:first-child { color: var(--text); font-weight: 550; }
+  .skill.head > span { color: var(--text-dim); font-weight: 400; }
+  .lv { color: var(--text); font-size: 0.8125rem; }
+
+  .shots, .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  .screen {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+  }
+  .stack { display: grid; gap: 16px; margin-top: 28px; }
+  figure { margin-top: 0; }
+  figcaption { margin-top: 8px; color: var(--text-dim); font-size: 0.8125rem; text-align: center; text-wrap: balance; }
+
+  .roles { list-style: none; margin: 4px 0 0; padding: 0; }
+  .roles li { padding: 12px 0; border-top: 1px solid var(--divider); }
+  .roles li:last-child { border-bottom: 1px solid var(--divider); }
+  .roles strong { display: block; }
+  .roles span { display: block; margin-top: 2px; }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 8px 0;
+  }
+  .facts dt { color: var(--text-dim); font-size: 0.875rem; font-weight: 500; }
+  .card {
+    margin-top: 14px;
+    padding: 16px 18px 8px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+  }
+  .card h4 { font-size: 1rem; font-weight: 650; line-height: 1.4; }
+  .card h4 span {
+    margin-right: 8px;
+    color: var(--text-dim);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
-  @media (max-width: 640px) {
-    .pf-head { grid-template-columns: 1fr; gap: 16px; }
-    .pf-photo, .pf-head-text { grid-column: 1; grid-row: auto; }
-    .pf-photo { width: 80px; }
-    .highlights { grid-template-columns: 1fr; }
-    .pf-split { grid-template-columns: 1fr; gap: 0; }
-    .sar > div { grid-template-columns: 1fr; gap: 0; }
-    .rows > div { grid-template-columns: 1fr; gap: 2px; }
-    .rows.compact > div { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
-    .case { padding-top: 48px; }
-    .pdf-actions { flex-direction: column; }
-    .pf a.pdf-btn { justify-content: center; width: 100%; }
-    .pdf-shell { display: none; }
-    .pdf-mobile-note { display: block; }
+  .arch { display: grid; gap: 14px; margin-top: 16px; }
+  .chain, .lane-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .node {
+    display: inline-grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
-  @media print {
-    :global(body > .column > header), :global(body > .column > footer), #portfolio-print, .pdf-deck { display: none !important; }
-    .pf { max-width: none; padding: 0; font-size: 10pt; color: #222; }
-    .pf-head { padding-top: 0; }
-    .highlights { grid-template-columns: 1fr 1fr; }
-    .case { break-before: page; padding-top: 0; }
-    .case-figure img { max-height: 70mm; }
-    .pf a { text-decoration: none; }
-    h3, h4, h5 { break-after: avoid; }
-    .sol, .metrics, figure { break-inside: avoid; }
+  .node small, .lane-name { color: var(--text-dim); font-size: 0.8125rem; }
+  .owned { border-color: var(--text); }
+  .ghost { border-style: dashed; color: var(--text-dim); }
+  .server { padding: 14px; border-radius: 12px; border: 1px solid var(--text); background: #fff; }
+  .server-title { color: var(--text); font-size: 0.875rem; font-weight: 600; }
+  .lane { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 10px; }
+  .arr { color: var(--text-dim); }
+  .legend-own { display: flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 0.8125rem; }
+  .legend-own i { width: 12px; height: 12px; border: 1.5px solid var(--text); border-radius: 3px; }
+
+  .reasons {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .reasons h4 { font-size: 0.9375rem; font-weight: 650; }
+  .reasons p { margin-top: 4px; font-size: 0.9375rem; }
+
+  .stats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .stats strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { display: block; margin-top: 4px; color: var(--text); font-size: 0.9375rem; }
+  .stats em {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--back);
+    color: var(--text-dim);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .stats small { display: block; margin-top: 2px; color: var(--text-dim); font-size: 0.8125rem; }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .flow article {
+    flex: 1 1 140px;
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: 14px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 0.875rem;
+  }
+  .flow article b { font-size: 0.9375rem; }
+  .flow article span { color: var(--text-body); }
+  .flow > .arr { align-self: center; }
+
+  .chat-block {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .chat { display: grid; gap: 8px; }
+  .chat .screen { width: 100%; }
+  .after { margin-top: 28px; }
+
+  .steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+  }
+  .steps strong { grid-row: 1 / span 3; align-self: center; }
+  .steps span { color: var(--text-body); }
+
+  .layers {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .layers li { padding: 14px; border: 1px solid var(--hair); border-radius: 12px; }
+  .layers h4 { font-size: 0.875rem; font-weight: 500; color: var(--text-dim); }
+  .layer-name { margin-top: 6px; color: var(--text); font-weight: 650; }
+  .layers p:last-child { margin-top: 4px; font-size: 0.9375rem; }
+
+  .tech > div {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--divider);
+  }
+  .tech > div:last-child { border-bottom: 1px solid var(--divider); }
+  .tech dt { color: var(--text); font-weight: 600; font-size: 0.9375rem; }
+
+  @media (max-width: 720px) {
+    .who { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+    .who img { width: 80px; }
+    .split, .reasons, .stats, .layers, .shots, .pair, .chat-block { grid-template-columns: 1fr; }
+    .rows > div, .tech > div, .steps li, .lane { grid-template-columns: 1fr; gap: 2px; }
+    .steps strong { grid-row: auto; }
+    .skill { grid-template-columns: minmax(0, 1fr) auto; }
+    .skill > span:last-child { grid-column: 1 / -1; }
+    .skill.head { display: none; }
+    .block { margin-top: 64px; }
+    .flow { flex-direction: column; }
+    .flow > .arr { transform: rotate(90deg); align-self: center; }
+    h1 { font-size: 1.5rem; }
   }
 </style>
