@@ -1,907 +1,402 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-/*
- * 포트폴리오 PDF(13장)의 글과 그림을 페이지로 옮긴 것.
- * 슬라이드 쪽수와 바닥글은 덱의 페이지 표시라 넣지 않는다.
- */
-
+import SlideDeck from '../layouts/SlideDeck.astro';
 const pdf = '/assets/portfolio/park-sihyeon-portfolio.pdf';
 ---
-<BaseLayout title="박시현 포트폴리오" description="문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.">
-  <article class="page pf">
-    <header class="about">
-      <p class="kicker">ABOUT ME</p>
-      <div class="who">
-        <img src="/images/profile.jpg" alt="박시현" width="480" height="617" />
-        <div>
-          <h1>박시현</h1>
-          <p class="en">Sihyeon Park</p>
-          <ul class="contacts">
-            <li>010-5655-3563</li>
-            <li>kiddo.psh@gmail.com</li>
-            <li>github.com/kiddo-psh</li>
-            <li>kiddo-psh.github.io</li>
-          </ul>
-          <p class="pdf-link"><a href={pdf} download="박시현_포트폴리오.pdf">포트폴리오 PDF 다운로드</a></p>
-        </div>
-      </div>
+<SlideDeck title="박시현 포트폴리오" description="문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.">
+  <p class="top"><a href={pdf} download="박시현_포트폴리오.pdf">포트폴리오 PDF 다운로드</a></p>
+  <div class="deck">
 
-      <section>
-        <h2>한 줄 소개</h2>
-        <p class="lead">문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.</p>
-      </section>
-
-      <section>
-        <h2>자기소개</h2>
-        <p>SSAFY 15기에서 세 프로젝트의 팀장을 맡았습니다. 판정 기준과 평가 방법을 결과를 보기 전에 정하고, 재현과 측정으로 확인한 뒤 다음 단계로 넘어갑니다. 팀원 각자가 자기 기능을 설명하고 실패까지 점검하는 팀을 만들고 싶습니다.</p>
-      </section>
-
-      <section>
-        <h2>학력 · 교육</h2>
-        <dl class="rows">
+    <section class="frame" id="slide-1" aria-label="자기소개 1">
+      <div class="slide"><div class="pad">
+        <div class="cols">
           <div>
-            <dt>2026.01 ~ 2026.12</dt>
-            <dd>
-              <strong>삼성 청년 SW·AI 아카데미(SSAFY) 15기</strong>
-              <span>부울경 · Java 트랙 1,600시간</span>
-            </dd>
+            <p class="kicker">ABOUT ME</p>
+            <img class="avatar" src="/images/profile.jpg" width="480" height="617" alt="박시현" style="margin-top:18px" />
+            <h1 class="name">박시현</h1>
+            <p class="en">Sihyeon Park</p>
+            <ul class="contacts">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg>010-5655-3563</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kiddo.psh@gmail.com</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8a9.6 9.6 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>github.com/kiddo-psh</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>kiddo-psh.github.io</li>
+            </ul>
+            <div class="edu">
+              <h2>학력 · 교육</h2>
+              <div class="block">
+                <p class="date">2026.01 ~ 2026.12</p>
+                <p class="sub" style="font-weight:700;color:#181c28">삼성 청년 SW·AI 아카데미(SSAFY) 15기</p>
+                <p class="sub">부울경 · Java 트랙 1,600시간</p>
+              </div>
+              <div class="block">
+                <p class="date">2018.03 ~ 2024.02</p>
+                <p class="sub" style="font-weight:700;color:#181c28">경희대학교 생체의공학과</p>
+                <p class="sub">학점 3.91 / 4.5</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <dt>2018.03 ~ 2024.02</dt>
-            <dd>
-              <strong>경희대학교 생체의공학과</strong>
-              <span>학점 3.91 / 4.5</span>
-            </dd>
+          <div class="right">
+            <h2>한 줄 소개</h2>
+            <p class="lead">문제를 측정 가능한 기준으로 정의하고, 팀이 그 기준으로 검증하게 돕습니다.</p>
+            <h2>자기소개</h2>
+            <p class="body">SSAFY 15기에서 세 프로젝트의 팀장을 맡았습니다. 판정 기준과 평가 방법을 결과를 보기 전에 정하고, 재현과 측정으로 확인한 뒤 다음 단계로 넘어갑니다. 팀원 각자가 자기 기능을 설명하고 실패까지 점검하는 팀을 만들고 싶습니다.</p>
+            <h2>수상 · 자격</h2>
+            <div class="award-grid">
+              <div>
+                <div class="award"><b>2026.10</b><span>SSAFY 2학기 특화 프로젝트<br />우수상 (1등)</span></div>
+                <div class="award"><b>2026.08</b><span>SSAFY 2학기 공통 프로젝트<br />우수상 (2등)</span></div>
+                <div class="award"><b>2026.06</b><span>SSAFY 1학기 관통 프로젝트<br />최우수상 (1등)</span></div>
+                <div class="award"><b>2026.06</b><span>SSAFY 1학기 성적우수상<br />(25명 중 2등)</span></div>
+              </div>
+              <div>
+                <div class="award"><b>2026.09</b><span>정보처리기사</span></div>
+                <div class="award"><b>2026.06</b><span>SQL 개발자(SQLD)</span></div>
+                <div class="award"><b>2026.06</b><span>데이터분석 준전문가(ADsP)</span></div>
+                <div class="award"><b>2026.03</b><span>삼성 SW 역량테스트 B형</span></div>
+                <div class="award"><b>2025.09</b><span>OPIc 영어 IH</span></div>
+              </div>
+            </div>
           </div>
-        </dl>
-      </section>
-
-      <section>
-        <h2>수상 · 자격</h2>
-        <div class="split">
-          <ul class="plain">
-            <li><span class="when">2026.10</span>SSAFY 2학기 특화 프로젝트 우수상 (1등)</li>
-            <li><span class="when">2026.08</span>SSAFY 2학기 공통 프로젝트 우수상 (2등)</li>
-            <li><span class="when">2026.06</span>SSAFY 1학기 관통 프로젝트 최우수상 (1등)</li>
-            <li><span class="when">2026.06</span>SSAFY 1학기 성적우수상 (25명 중 2등)</li>
-          </ul>
-          <ul class="plain">
-            <li><span class="when">2026.09</span>정보처리기사</li>
-            <li><span class="when">2026.06</span>SQL 개발자(SQLD)</li>
-            <li><span class="when">2026.06</span>데이터분석 준전문가(ADsP)</li>
-            <li><span class="when">2026.03</span>삼성 SW 역량테스트 B형</li>
-            <li><span class="when">2025.09</span>OPIc 영어 IH</li>
-          </ul>
         </div>
-      </section>
-    </header>
-
-    <section class="block" id="skills">
-      <p class="kicker">SKILLS</p>
-      <h2>기술 스택</h2>
-      <ul class="legend">
-        <li><b>능숙</b> 혼자서 기능 구현</li>
-        <li><b>활용</b> 자료를 찾아보며 구현</li>
-        <li><b>학습</b> 학습 · 간단히 사용</li>
-      </ul>
-      <div class="skill-table">
-        <div class="skill head">
-          <span>기술</span>
-          <span>수준</span>
-          <span>어디까지 써 봤나 (근거 프로젝트)</span>
-        </div>
-        <div class="skill"><span>Python</span><span class="lv">능숙</span><span>꾸기 학습 · 평가 코드와 추론 서버, 주차바로 엣지 판정 파이프라인</span></div>
-        <div class="skill"><span>Java · Spring Boot</span><span class="lv">능숙</span><span>feelm 계정 · 인증 API 전체</span></div>
-        <div class="skill"><span>PyTorch · 비전 모델</span><span class="lv">활용</span><span>꾸기 음식 탐지 · 분류 모델, 주차바로 차량 탐지 모델 학습</span></div>
-        <div class="skill"><span>모델 경량화 · 서빙</span><span class="lv">활용</span><span>꾸기 CPU 서빙용 INT8 변환, 주차바로 Jetson용 TensorRT 전환</span></div>
-        <div class="skill"><span>LLM · RAG</span><span class="lv">활용</span><span>꾸기 영양 채팅의 검색 · 생성 · 출력 검증</span></div>
-        <div class="skill"><span>PostgreSQL · Redis</span><span class="lv">활용</span><span>feelm 계정 데이터와 토큰 · 요청 제한 저장</span></div>
-        <div class="skill"><span>테스트</span><span class="lv">활용</span><span>feelm 백엔드 통합 테스트와 화면 단위 테스트</span></div>
-        <div class="skill"><span>React · TypeScript</span><span class="lv">활용</span><span>feelm 화면과 API 연동</span></div>
-        <div class="skill"><span>Jira · GitLab</span><span class="lv">활용</span><span>꾸기 · 주차바로 스프린트 운영, 꾸기 저장소 MR 검사</span></div>
-      </div>
+        <p class="foot">자기소개 1 <b>1</b></p>
+      </div></div>
     </section>
 
-    <section class="block project" id="kkugi">
-      <h2>음식 사진으로 식단을 기록하는 AI 건강 코치</h2>
-      <p class="pname">꾸기</p>
-      <p class="meta">SSAFY 2학기 자율 프로젝트 · 2026.10.03 ~ 2026.11.18</p>
-
-      <div class="shots">
-        <img class="screen" src="/images/portfolio/kkugi-record.jpg" width="540" height="1200" alt="꾸기 식단 기록 화면" decoding="async" />
-        <img class="screen" src="/images/portfolio/kkugi-home.jpg" width="432" height="960" alt="꾸기 홈 화면" decoding="async" />
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>담당 역할</h3>
-          <p>참여 인원 6명</p>
+    <section class="frame" id="slide-2" aria-label="기술 스택 2">
+      <div class="slide"><div class="pad">
+        <p class="kicker">SKILLS</p>
+        <h2 style="border:0;padding:0;margin-top:6px">기술 스택</h2>
+        <div class="legend">
+          <span><span class="chip blue">능숙</span> 혼자서 기능 구현</span>
+          <span><span class="chip green">활용</span> 자료를 찾아보며 구현</span>
+          <span><span class="chip gray">학습</span> 학습 · 간단히 사용</span>
         </div>
-        <ul class="roles">
-          <li><strong>AI</strong><span>음식 사진 인식 모델 · 영양 RAG 채팅의 학습·평가·서빙</span></li>
-          <li><strong>팀장</strong><span>Jira 보드와 스프린트 관리 · 저장소의 협업 규칙</span></li>
-        </ul>
-      </div>
+        <div class="skill-head"><span>기술</span><span>수준</span><span>어디까지 써 봤나 (근거 프로젝트)</span></div>
+        <div class="skill"><b>Python</b><span class="chip blue">능숙</span><span>꾸기 학습 · 평가 코드와 추론 서버, 주차바로 엣지 판정 파이프라인</span></div>
+        <div class="skill"><b>Java · Spring Boot</b><span class="chip blue">능숙</span><span>feelm 계정 · 인증 API 전체</span></div>
+        <div class="skill"><b>PyTorch · 비전 모델</b><span class="chip green">활용</span><span>꾸기 음식 탐지 · 분류 모델, 주차바로 차량 탐지 모델 학습</span></div>
+        <div class="skill"><b>모델 경량화 · 서빙</b><span class="chip green">활용</span><span>꾸기 CPU 서빙용 INT8 변환, 주차바로 Jetson용 TensorRT 전환</span></div>
+        <div class="skill"><b>LLM · RAG</b><span class="chip green">활용</span><span>꾸기 영양 채팅의 검색 · 생성 · 출력 검증</span></div>
+        <div class="skill"><b>PostgreSQL · Redis</b><span class="chip green">활용</span><span>feelm 계정 데이터와 토큰 · 요청 제한 저장</span></div>
+        <div class="skill"><b>테스트</b><span class="chip green">활용</span><span>feelm 백엔드 통합 테스트와 화면 단위 테스트</span></div>
+        <div class="skill"><b>React · TypeScript</b><span class="chip green">활용</span><span>feelm 화면과 API 연동</span></div>
+        <div class="skill"><b>Jira · GitLab</b><span class="chip green">활용</span><span>꾸기 · 주차바로 스프린트 운영, 꾸기 저장소 MR 검사</span></div>
+        <p class="foot">기술 스택 2 <b>2</b></p>
+      </div></div>
+    </section>
 
-      <div class="sub">
-        <h3>결과와 배운 점</h3>
-        <dl class="facts">
-          <div><dt>결과</dt><dd>운영 지연 p95 6.74초로 요구 10초 안에 들어왔다.</dd></div>
-          <div><dt>배운 점</dt><dd>공개 데이터 점수는 실제 성능을 말해 주지 않는다. 학습에 쓰지 않은 실제 사진으로 따로 평가해야 한다.</dd></div>
-        </dl>
-      </div>
-
-      <div class="sub">
-        <h3>AI 활용 · 검증</h3>
-        <dl class="facts">
-          <div><dt>구현</dt><dd>AI 코딩 도구(Codex · Claude Code)로 구현하고, 플랜 승인과 DB 마이그레이션 · CI 같은 보호 경로 확인은 직접 했다.</dd></div>
-          <div><dt>검증</dt><dd>구현과 분리된 리뷰 세션이 리뷰 261개에서 결함 230건을 확정해 고쳤다. RAG는 질문과 정답을 먼저 봉인하고 채점했다.</dd></div>
-        </dl>
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>서비스 구조</h3>
-          <p>앱은 백엔드만, 백엔드가 추론 서버를 호출</p>
+    <section class="frame" id="slide-3" aria-label="3">
+      <div class="slide s3"><div class="pad split">
+        <div>
+          <h2 style="font-size:28px;line-height:1.25;border:0;padding:0">음식 사진으로 식단을 기록하는 AI 건강 코치</h2>
+          <p class="sub" style="font-size:18px;font-weight:650;margin-top:6px">꾸기</p>
+          <p class="muted" style="margin:4px 0 0;font-size:14px">SSAFY 2학기 자율 프로젝트 · 2026.10.03 ~ 2026.11.18</p>
+          <div class="head-row" style="margin-top:18px"><h3>담당 역할</h3><span class="count">참여 인원 6명</span></div>
+          <div class="role"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><div><strong>AI</strong><span>음식 사진 인식 모델 · 영양 RAG 채팅의 학습·평가·서빙</span></div></div>
+          <div class="role"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><strong>팀장</strong><span>Jira 보드와 스프린트 관리 · 저장소의 협업 규칙</span></div></div>
+          <h3 style="margin-top:16px">결과와 배운 점</h3>
+          <dl>
+            <div class="fact"><dt>결과</dt><dd>운영 지연 p95 6.74초로 요구 10초 안에 들어왔다.</dd></div>
+            <div class="fact"><dt>배운 점</dt><dd>공개 데이터 점수는 실제 성능을 말해 주지 않는다. 학습에 쓰지 않은 실제 사진으로 따로 평가해야 한다.</dd></div>
+          </dl>
+          <h3 style="margin-top:10px">AI 활용 · 검증</h3>
+          <dl>
+            <div class="fact"><dt>구현</dt><dd>AI 코딩 도구(Codex · Claude Code)로 구현하고, 플랜 승인과 DB 마이그레이션 · CI 같은 보호 경로 확인은 직접 했다.</dd></div>
+            <div class="fact"><dt>검증</dt><dd>구현과 분리된 리뷰 세션이 리뷰 261개에서 결함 230건을 확정해 고쳤다. RAG는 질문과 정답을 먼저 봉인하고 채점했다.</dd></div>
+          </dl>
         </div>
+        <div class="phones">
+          <div class="bezel a"><img src="/images/portfolio/kkugi-record.jpg" width="540" height="1200" alt="꾸기 식단 기록 화면" /></div>
+          <div class="bezel b"><img src="/images/portfolio/kkugi-home.jpg" width="432" height="960" alt="꾸기 홈 화면" /></div>
+        </div>
+        <p class="foot"><b>3</b></p>
+      </div></div>
+    </section>
+
+    <section class="frame" id="slide-4" aria-label="꾸기 · 구조와 기술 4">
+      <div class="slide"><div class="pad">
+        <div class="head-row"><h2 style="border:0;padding:0">서비스 구조</h2><p class="note">앱은 백엔드만, 백엔드가 추론 서버를 호출</p></div>
         <div class="arch">
           <div class="chain">
-            <span class="node">Android 앱</span>
-            <span class="arr" aria-hidden="true">→</span>
-            <span class="node">Spring 백엔드</span>
-            <span class="arr" aria-hidden="true">→</span>
+            <span class="node">Android 앱</span><span class="arr">→</span>
+            <span class="node">Spring 백엔드</span><span class="arr">→</span>
           </div>
-          <div class="server owned">
+          <div class="server">
             <p class="server-title">FastAPI 추론 서버 · ONNX Runtime CPU (2 vCPU)</p>
-            <div class="lane">
-              <span class="lane-name">사진 인식</span>
-              <div class="lane-body">
-                <span class="node"><b>OWL-ViT B/32</b><small>음식 영역 최대 5개</small></span>
-                <span class="arr" aria-hidden="true">→</span>
-                <span class="node"><b>ConvNeXt-Base INT8</b><small>영역마다 후보 3개</small></span>
-              </div>
-            </div>
-            <div class="lane">
-              <span class="lane-name">영양 채팅</span>
-              <div class="lane-body">
-                <span class="node"><b>E5 검색</b><small>영양 문서</small></span>
-                <span class="arr" aria-hidden="true">→</span>
-                <span class="node"><b>OpenAI API</b><small>답변 생성</small></span>
-                <span class="arr" aria-hidden="true">→</span>
-                <span class="node"><b>코드 검증</b><small>출력 검사</small></span>
-              </div>
-            </div>
+            <div class="lane"><span class="lane-name">사진 인식</span><div class="chain"><span class="node">OWL-ViT B/32<small>음식 영역 최대 5개</small></span><span class="arr">→</span><span class="node">ConvNeXt-Base INT8<small>영역마다 후보 3개</small></span></div></div>
+            <div class="lane"><span class="lane-name">영양 채팅</span><div class="chain"><span class="node">E5 검색<small>영양 문서</small></span><span class="arr">→</span><span class="node">OpenAI API<small>답변 생성</small></span><span class="arr">→</span><span class="node">코드 검증<small>출력 검사</small></span></div></div>
           </div>
           <div class="chain">
-            <span class="node owned"><b>학습 · 평가</b><small>H200 GPU</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-            <span class="node owned"><b>MLflow 레지스트리</b><small>사람 승인 후 운영 반영</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-            <span class="node ghost">추론 서버</span>
+            <span class="node own">학습 · 평가<small>H200 GPU</small></span><span class="arr">→</span>
+            <span class="node own">MLflow 레지스트리<small>사람 승인 후 운영 반영</small></span><span class="arr">→</span>
+            <span class="node dash">추론 서버</span>
           </div>
-          <p class="legend-own"><i></i>내가 맡은 부분</p>
+          <p class="own-key"><i></i>내가 맡은 부분</p>
         </div>
-      </div>
-
-      <div class="sub">
-        <h3>이 기술을 고른 이유</h3>
-        <ul class="reasons">
-          <li>
-            <h4>OWL-ViT B/32</h4>
-            <p>학습 없이 텍스트 쿼리로 음식 영역을 찾는다. 실험용 OWLv2는 p95 10.02초라 0.82초인 B/32로</p>
-          </li>
-          <li>
-            <h4>ConvNeXt (CLIP 사전학습)</h4>
-            <p>구조 · 해상도 비교(50클래스)에서 ConvNeXt 384px가 top-1 94.7%로 1위</p>
-          </li>
-          <li>
-            <h4>ONNX Runtime · 동적 INT8</h4>
-            <p>운영 서버에 GPU가 없고, 서버에 PyTorch를 넣지 않기 위해</p>
-          </li>
-          <li>
-            <h4>MLflow</h4>
-            <p>모델 버전과 운영 반영 단계를 한곳에서 관리하기 위해</p>
-          </li>
-          <li>
-            <h4>E5 임베딩 (ONNX)</h4>
-            <p>변환 전후 상위 5개 검색 결과가 27개 입력에서 모두 같았다</p>
-          </li>
-          <li>
-            <h4>호스팅 LLM 1회 호출</h4>
-            <p>처음 연결한 로컬 LLM은 응답에 약 90초가 걸리고 품질 기준에도 못 미쳤다</p>
-          </li>
-          <li>
-            <h4>코드 검증</h4>
-            <p>큰 모델 · 추론 강도 · 퓨샷 예시를 써 봐도 오판이 줄지 않았다</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="sub">
-        <h3>인식 예시</h3>
-        <div class="pair">
-          <figure>
-            <img class="screen" src="/images/portfolio/kkugi-original.jpg" width="600" height="800" alt="원본" decoding="async" />
-            <figcaption>원본</figcaption>
-          </figure>
-          <figure>
-            <img class="screen" src="/images/portfolio/kkugi-detected.jpg" width="600" height="800" alt="탐지 결과" decoding="async" />
-            <figcaption>탐지 결과</figcaption>
-          </figure>
+        <h2 style="margin-top:22px">이 기술을 고른 이유</h2>
+        <div class="reasons">
+          <div><h3>OWL-ViT B/32</h3><p>학습 없이 텍스트 쿼리로 음식 영역을 찾는다. 실험용 OWLv2는 p95 10.02초라 0.82초인 B/32로</p></div>
+          <div><h3>ConvNeXt (CLIP 사전학습)</h3><p>구조 · 해상도 비교(50클래스)에서 ConvNeXt 384px가 top-1 94.7%로 1위</p></div>
+          <div><h3>ONNX Runtime · 동적 INT8</h3><p>운영 서버에 GPU가 없고, 서버에 PyTorch를 넣지 않기 위해</p></div>
+          <div><h3>MLflow</h3><p>모델 버전과 운영 반영 단계를 한곳에서 관리하기 위해</p></div>
+          <div><h3>E5 임베딩 (ONNX)</h3><p>변환 전후 상위 5개 검색 결과가 27개 입력에서 모두 같았다</p></div>
+          <div><h3>호스팅 LLM 1회 호출</h3><p>처음 연결한 로컬 LLM은 응답에 약 90초가 걸리고 품질 기준에도 못 미쳤다</p></div>
+          <div><h3>코드 검증</h3><p>큰 모델 · 추론 강도 · 퓨샷 예시를 써 봐도 오판이 줄지 않았다</p></div>
         </div>
-      </div>
+        <p class="foot">꾸기 · 구조와 기술 4 <b>4</b></p>
+      </div></div>
+    </section>
 
-      <div class="sub">
-        <h3>성능 수치</h3>
-        <ul class="stats">
-          <li>
-            <strong>96.6%</strong>
-            <span>검증 top-5 <em>정답 박스</em></span>
-            <small>13,971장 · top-1 85.9%</small>
-          </li>
-          <li>
-            <strong>73.0%</strong>
-            <span>음식 탐지율 <em>최종 테스트</em></span>
-            <small>569 / 779개 탐지</small>
-          </li>
-          <li>
-            <strong>59.1%</strong>
-            <span>탐지 음식 top-3 <em>최종 테스트</em></span>
-            <small>336 / 569개 정답</small>
-          </li>
-          <li>
-            <strong>43.1%</strong>
-            <span>끝단 top-3 <em>주 지표</em></span>
-            <small>336 / 779개 · 탐지 × 분류</small>
-          </li>
-        </ul>
-      </div>
-
-      <div class="sub">
-        <h3>학습 흐름</h3>
+    <section class="frame" id="slide-5" aria-label="꾸기 · 비전 모델 5">
+      <div class="slide"><div class="pad">
+        <div class="split" style="grid-template-columns:1fr 1fr">
+          <div>
+            <h2 style="border:0;padding:0">인식 예시</h2>
+            <div class="pair" style="margin-top:12px">
+              <figure><img src="/images/portfolio/kkugi-original.jpg" width="600" height="800" alt="원본" /><figcaption>원본</figcaption></figure>
+              <figure><img src="/images/portfolio/kkugi-detected.jpg" width="600" height="800" alt="탐지 결과" /><figcaption>탐지 결과</figcaption></figure>
+            </div>
+          </div>
+          <div>
+            <h2 style="border:0;padding:0">성능 수치</h2>
+            <div class="stats" style="margin-top:16px">
+              <div class="stat"><b>96.6%</b><p>검증 top-5 <span class="chip gray sm">정답 박스</span></p><small>13,971장 · top-1 85.9%</small></div>
+              <div class="stat"><b>73.0%</b><p>음식 탐지율 <span class="chip gray sm">최종 테스트</span></p><small>569 / 779개 탐지</small></div>
+              <div class="stat"><b>59.1%</b><p>탐지 음식 top-3 <span class="chip gray sm">최종 테스트</span></p><small>336 / 569개 정답</small></div>
+              <div class="stat"><b>43.1%</b><p>끝단 top-3 <span class="chip gray sm">주 지표</span></p><small>336 / 779개 · 탐지 × 분류</small></div>
+            </div>
+          </div>
+        </div>
+        <h2 style="margin-top:18px">학습 흐름</h2>
         <div class="flow">
-          <article><b>데이터</b><span>AI Hub 3종</span><span>919,619장</span></article>
-          <span class="arr" aria-hidden="true">→</span>
-          <article><b>OWL-ViT B/32</b><span>여백 10%를 두고</span><span>음식 영역 크롭</span></article>
-          <span class="arr" aria-hidden="true">→</span>
-          <article><b>ConvNeXt-Base</b><span>1,020종 분류 학습</span><span>접시별 음식으로</span><span>미세조정</span></article>
-          <span class="arr" aria-hidden="true">→</span>
-          <article><b>INT8 변환</b><span>ONNX로 내보내</span><span>동적 양자화</span></article>
+          <article><b>데이터</b>AI Hub 3종<br />919,619장</article><i>→</i>
+          <article><b>OWL-ViT B/32</b>여백 10%를 두고<br />음식 영역 크롭</article><i>→</i>
+          <article><b>ConvNeXt-Base</b>1,020종 분류 학습<br />접시별 음식으로<br />미세조정</article><i>→</i>
+          <article><b>INT8 변환</b>ONNX로 내보내<br />동적 양자화</article>
         </div>
-      </div>
+        <p class="foot">꾸기 · 비전 모델 5 <b>5</b></p>
+      </div></div>
+    </section>
 
-      <div class="sub chat-block">
-        <figure class="chat">
-          <img class="screen" src="/images/portfolio/kkugi-chat.jpg" width="460" height="545" alt="꾸기에게 묻기 대화" decoding="async" />
-          <img class="screen" src="/images/portfolio/kkugi-chat-input.jpg" width="460" height="105" alt="무엇이든 물어보세요 입력창" decoding="async" />
-          <figcaption>개인화 답변 · 인젝션 방어</figcaption>
-        </figure>
+    <section class="frame" id="slide-6" aria-label="꾸기 · 영양 RAG 채팅 6">
+      <div class="slide"><div class="pad chat-row">
+        <div class="chat-wrap">
+          <p class="vlabel"><span class="b">개인화 답변</span><span class="r">인젝션 방어</span></p>
+          <div class="chat">
+            <img src="/images/portfolio/kkugi-chat.jpg" width="460" height="545" alt="꾸기에게 묻기 대화" />
+            <img src="/images/portfolio/kkugi-chat-input.jpg" width="460" height="105" alt="무엇이든 물어보세요 입력창" />
+          </div>
+        </div>
         <div>
-          <h3>성능 수치</h3>
-          <ul class="stats">
-            <li>
-              <strong>45/48</strong>
-              <span>답변 품질 <em>개인화 이전</em></span>
-              <small>독립 48문항 · 안전 위반 0건</small>
-            </li>
-            <li>
-              <strong>0/66</strong>
-              <span>허위 인용</span>
-              <small>같은 평가의 인용 66개 중</small>
-            </li>
-            <li>
-              <strong>2.79초</strong>
-              <span>응답 중앙값 <em>로컬</em></span>
-              <small>p95 3.82초</small>
-            </li>
-            <li>
-              <strong>27/29</strong>
-              <span>질문 라우팅 <em>홀드아웃</em></span>
-              <small>LLM 분류기는 23/29</small>
-            </li>
-          </ul>
-          <h3 class="after">답변 흐름</h3>
-          <ol class="steps">
-            <li>
-              <strong>질문 라우팅</strong>
-              <span>질문 임베딩</span>
-              <span>회원 기록 조회 기간 판단</span>
-            </li>
-            <li>
-              <strong>회원 기록 요약</strong>
-              <span>식단 · 운동 기록 요약만 전달</span>
-              <span>식별자 · 사진 · 메모는 보내지 않음</span>
-            </li>
-            <li>
-              <strong>문서 검색</strong>
-              <span>공개 영양 문서 30개 중</span>
-              <span>유사도 0.857 이상 최대 3개</span>
-            </li>
-            <li>
-              <strong>답변 생성</strong>
-              <span>LLM이 답을 쓰고</span>
-              <span>근거 문장은 원문 그대로 인용</span>
-            </li>
-            <li>
-              <strong>출력 검증</strong>
-              <span>수치 · 단위 · 인용 · 계산을 코드로 검사</span>
-              <span>불일치는 한 번만 고쳐 쓰기</span>
-            </li>
-          </ol>
+          <h2 style="border:0;padding:0">성능 수치</h2>
+          <div class="stats" style="margin-top:12px">
+            <div class="stat"><b>45/48</b><p>답변 품질 <span class="chip gray sm">개인화 이전</span></p><small>독립 48문항 · 안전 위반 0건</small></div>
+            <div class="stat"><b>0/66</b><p>허위 인용</p><small>같은 평가의 인용 66개 중</small></div>
+            <div class="stat"><b>2.79초</b><p>응답 중앙값 <span class="chip gray sm">로컬</span></p><small>p95 3.82초</small></div>
+            <div class="stat"><b>27/29</b><p>질문 라우팅 <span class="chip gray sm">홀드아웃</span></p><small>LLM 분류기는 23/29</small></div>
+          </div>
+          <h2 style="border:0;padding:0;margin-top:16px">답변 흐름</h2>
+          <div class="steps">
+            <div class="step"><b>질문 라우팅</b><div><span>질문 임베딩</span><span>회원 기록 조회 기간 판단</span></div></div>
+            <div class="step"><b>회원 기록 요약</b><div><span>식단 · 운동 기록 요약만 전달</span><span>식별자 · 사진 · 메모는 보내지 않음</span></div></div>
+            <div class="step"><b>문서 검색</b><div><span>공개 영양 문서 30개 중</span><span>유사도 0.857 이상 최대 3개</span></div></div>
+            <div class="step"><b>답변 생성</b><div><span>LLM이 답을 쓰고</span><span>근거 문장은 원문 그대로 인용</span></div></div>
+            <div class="step"><b>출력 검증</b><div><span>수치 · 단위 · 인용 · 계산을 코드로 검사</span><span>불일치는 한 번만 고쳐 쓰기</span></div></div>
+          </div>
         </div>
-      </div>
-
-      <div class="sub">
-        <h3>트러블슈팅</h3>
-        <article class="card">
-          <h4><span>비전</span>여러 음식이 담긴 사진을 맞히지 못했다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>공개 데이터에서는 정확하던 분류기가 실제 구내식당 사진 860장에서 사진 전체 top-1 10% 안팎이었다.</dd></div>
-            <div><dt>원인</dt><dd>한 장에 음식이 여러 개였고, 학습(정답 박스 크롭)과 서빙(탐지기 크롭)의 입력이 달랐다.</dd></div>
-            <div><dt>해결</dt><dd>음식 영역을 먼저 잘라 분류하고, 학습 표본의 25%를 탐지기 박스로 잘라 다시 미세조정했다.</dd></div>
-            <div><dt>결과</dt><dd>가장 큰 접시만 잘라도 top-1이 13.1%에서 25.9%로, 탐지 크롭 top-5는 95.0%에서 96.0%로 올랐다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>비전</span>INT8로 바꾸자 오히려 느려졌다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>기본 설정대로 Conv까지 양자화하자 fp32보다 느려졌다.</dd></div>
-            <div><dt>원인</dt><dd>depthwise Conv가 더 느린 연산자로 바뀌었다.</dd></div>
-            <div><dt>해결</dt><dd>양자화를 MatMul 가중치로 한정했다.</dd></div>
-            <div><dt>결과</dt><dd>p95가 1.39초에서 0.96초로 줄어 1초 조건을 맞췄다. top-1 손실은 0.09%p.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>RAG</span>근거에 답이 없는데도 답했다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>근거에 없는 수치를 물어도 LLM이 일반 설명으로 답을 지어냈다.</dd></div>
-            <div><dt>원인</dt><dd>모델 · 추론 설정 · 지침을 바꿔도 12문항 중 10개까지만 막혀, 모델 쪽 변경으로는 풀리지 않았다.</dd></div>
-            <div><dt>해결</dt><dd>생성 전에 코드가 질문을 먼저 보고, 근거에 수치가 없으면 필요한 입력을 사용자에게 요청하게 했다.</dd></div>
-            <div><dt>결과</dt><dd>저장된 응답에 다시 적용하자 24/36에서 36/36이 됐다.</dd></div>
-          </dl>
-        </article>
-      </div>
+        <p class="foot">꾸기 · 영양 RAG 채팅 6 <b>6</b></p>
+      </div></div>
     </section>
 
-    <section class="block project" id="baro">
-      <h2>주차 위반 감지부터 이동 확인까지 잇는 AI 주차 관리</h2>
-      <p class="pname">주차바로</p>
-      <p class="meta">SSAFY 2학기 공통 프로젝트 · 2026.07.06 ~ 2026.08.14 · 우수상 (2등)</p>
-
-      <div class="stack">
-        <img class="screen" src="/images/portfolio/baro-zones.jpg" width="1280" height="720" alt="주차 구역과 차량 탐지가 표시된 화면" decoding="async" />
-        <img class="screen" src="/images/portfolio/baro-architecture.jpg" width="1600" height="989" alt="주차바로 구성 그림" decoding="async" />
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>담당 역할</h3>
-          <p>참여 인원 7명</p>
+    <section class="frame" id="slide-7" aria-label="꾸기 · 트러블슈팅 7">
+      <div class="slide"><div class="pad">
+        <h2 style="border:0;padding:0">트러블슈팅</h2>
+        <div class="cards">
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">비전</span><strong>여러 음식이 담긴 사진을 맞히지 못했다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>공개 데이터에서는 정확하던 분류기가 실제 구내식당 사진 860장에서 사진 전체 top-1 10% 안팎이었다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>한 장에 음식이 여러 개였고, 학습(정답 박스 크롭)과 서빙(탐지기 크롭)의 입력이 달랐다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>음식 영역을 먼저 잘라 분류하고, 학습 표본의 25%를 탐지기 박스로 잘라 다시 미세조정했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>가장 큰 접시만 잘라도 top-1이 13.1%에서 25.9%로, 탐지 크롭 top-5는 95.0%에서 96.0%로 올랐다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">비전</span><strong>INT8로 바꾸자 오히려 느려졌다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>기본 설정대로 Conv까지 양자화하자 fp32보다 느려졌다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>depthwise Conv가 더 느린 연산자로 바뀌었다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>양자화를 MatMul 가중치로 한정했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>p95가 1.39초에서 0.96초로 줄어 1초 조건을 맞췄다. top-1 손실은 0.09%p.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip green">RAG</span><strong>근거에 답이 없는데도 답했다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>근거에 없는 수치를 물어도 LLM이 일반 설명으로 답을 지어냈다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>모델 · 추론 설정 · 지침을 바꿔도 12문항 중 10개까지만 막혀, 모델 쪽 변경으로는 풀리지 않았다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>생성 전에 코드가 질문을 먼저 보고, 근거에 수치가 없으면 필요한 입력을 사용자에게 요청하게 했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>저장된 응답에 다시 적용하자 24/36에서 36/36이 됐다.</span></div>
+          </article>
         </div>
-        <ul class="roles">
-          <li>
-            <strong>스크럼 마스터</strong>
-            <span>일일 스크럼 · Jira로 7인 팀 진행</span>
-            <span>재작업 뒤 구현 전 Spec · Plan 합의를 팀 절차로</span>
-          </li>
-          <li><strong>AI</strong><span>엣지 장치의 위반 판정과 그 기준 · 속도 검증</span></li>
-          <li><strong>시연 · 학습</strong><span>시연 화면과 차량 탐지 모델</span></li>
-        </ul>
-      </div>
-
-      <div class="sub">
-        <h3>사용 기술</h3>
-        <dl class="tech">
-          <div><dt>Jetson Orin Nano</dt><dd>천장 카메라 옆에서 영상을 바로 처리</dd></div>
-          <div><dt>YOLOv8s · ByteTrack</dt><dd>차량 탐지와 추적</dd></div>
-          <div><dt>TensorRT FP16</dt><dd>Jetson에서 빠르게 돌도록 변환</dd></div>
-          <div><dt>SQLite outbox</dt><dd>사건을 먼저 저장하고 재시도 전송</dd></div>
-          <div><dt>FastAPI · OpenCV</dt><dd>판정 서버와 영상 처리</dd></div>
-        </dl>
-      </div>
-
-      <div class="sub">
-        <h3>트러블슈팅</h3>
-        <article class="card">
-          <h4><span>판정</span>위반 확인 시간에 근거가 없었다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>잠깐 스친 차, 잠깐 가려진 차까지 위반으로 볼 위험이 있었다.</dd></div>
-            <div><dt>원인</dt><dd>구역에 들어온 순간 위반으로 세면, 전용 구역 방문 63건 중 56건이 오탐이었다.</dd></div>
-            <div><dt>해결</dt><dd>파일럿 영상 3편 23,713프레임을 리플레이해 확인 시간을 실측했다.</dd></div>
-            <div><dt>결과</dt><dd>진입 1초에서 오탐 0건, 이탈 5초는 최대 재진입 간격 4.067초 위로 정했다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>판정</span>이중주차가 위반으로 계산되지 않았다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>큰 차가 상대 주차면을 다 덮어도 겹침 비율이 7.1%였다.</dd></div>
-            <div><dt>원인</dt><dd>박스 겹침 비율로 판정했는데, 분모가 가해 차량 박스였다.</dd></div>
-            <div><dt>해결</dt><dd>상대 주차면을 침범했는지로 바꾸고 분모를 주차면 면적으로 했다.</dd></div>
-            <div><dt>결과</dt><dd>같은 시나리오 테스트에서 100%로 계산됐다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>성능</span>실시간 판정이 느렸다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>Jetson에서 프레임당 154ms였고, 어느 단계가 느린지 근거가 없었다.</dd></div>
-            <div><dt>원인</dt><dd>디코드 · 왜곡 보정 · 추론 · 추적 · 정규화 · 인코딩을 단계별로 재 보니 추론이 84%였다.</dd></div>
-            <div><dt>해결</dt><dd>Jetson용 TensorRT FP16 엔진(입력 384×640)으로 바꿨다.</dd></div>
-            <div><dt>결과</dt><dd>6.5 → 15 FPS, 프레임당 154 → 67ms로 줄었다.</dd></div>
-          </dl>
-        </article>
-      </div>
+        <p class="foot">꾸기 · 트러블슈팅 7 <b>7</b></p>
+      </div></div>
     </section>
 
-    <section class="block project" id="feelm">
-      <h2>감상 기록은 필름으로, 취향은 팝콘 맛으로 보여 주는 영화 추천 서비스</h2>
-      <p class="pname">feelm</p>
-      <p class="meta">SSAFY 2학기 특화 프로젝트 · 2026.08.26 ~ 2026.10.01 · 우수상 (1등)</p>
-
-      <div class="shots">
-        <img class="screen" src="/images/portfolio/feelm-films.jpg" width="824" height="1830" alt="feelm 필름 화면" decoding="async" />
-        <img class="screen" src="/images/portfolio/feelm-taste.jpg" width="824" height="1830" alt="feelm 취향 화면" decoding="async" />
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>담당 역할</h3>
-          <p>참여 인원 7명</p>
+    <section class="frame" id="slide-8" aria-label="8">
+      <div class="slide"><div class="pad split">
+        <div>
+          <h2 style="font-size:26px;line-height:1.25;border:0;padding:0">주차 위반 감지부터 이동 확인까지 잇는 AI 주차 관리</h2>
+          <p class="sub" style="font-size:18px;font-weight:650;margin-top:6px">주차바로</p>
+          <p class="muted" style="margin:4px 0 0;font-size:14px">SSAFY 2학기 공통 프로젝트 · 2026.07.06 ~ 2026.08.14 · 우수상 (2등)</p>
+          <div class="head-row" style="margin-top:16px"><h3>담당 역할</h3><span class="count">참여 인원 7명</span></div>
+          <div class="role"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><div><strong>스크럼 마스터</strong><span>일일 스크럼 · Jira로 7인 팀 진행</span><span>재작업 뒤 구현 전 Spec · Plan 합의를 팀 절차로</span></div></div>
+          <div class="role"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><div><strong>AI</strong><span>엣지 장치의 위반 판정과 그 기준 · 속도 검증</span></div></div>
+          <div class="role"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg><div><strong>시연 · 학습</strong><span>시연 화면과 차량 탐지 모델</span></div></div>
+          <h3 style="margin-top:14px">사용 기술</h3>
+          <div class="tech">
+            <div><b>Jetson Orin Nano</b><span>천장 카메라 옆에서 영상을 바로 처리</span></div>
+            <div><b>YOLOv8s · ByteTrack</b><span>차량 탐지와 추적</span></div>
+            <div><b>TensorRT FP16</b><span>Jetson에서 빠르게 돌도록 변환</span></div>
+            <div><b>SQLite outbox</b><span>사건을 먼저 저장하고 재시도 전송</span></div>
+            <div><b>FastAPI · OpenCV</b><span>판정 서버와 영상 처리</span></div>
+          </div>
         </div>
-        <ul class="roles">
-          <li><strong>팀장</strong><span>7인 팀 운영 · 요구사항 · API 명세 · ERD 정리</span></li>
-          <li><strong>계정 · 인증 백엔드</strong><span>가입 · 로그인 · 소셜 로그인 · 재설정 · 차단 · 탈퇴</span></li>
-          <li><strong>화면 연동</strong><span>공통 HTTP 클라이언트 · 인증 세션, 실제 API 연결</span></li>
-          <li><strong>취향 리포트</strong><span>캐릭터 카드 16종, 판정 규칙부터 그림까지</span></li>
-          <li><strong>검증 · QA</strong><span>통합 전 QA 진행</span></li>
-        </ul>
-      </div>
-
-      <div class="sub">
-        <h3>사용 기술</h3>
-        <dl class="tech">
-          <div><dt>Java 21 · Spring Boot</dt><dd>계정 · 인증 · 온보딩 백엔드</dd></div>
-          <div><dt>Spring Security · JWT</dt><dd>로그인 세션과 토큰 재발급</dd></div>
-          <div><dt>PostgreSQL · Redis</dt><dd>계정 데이터, 리프레시 토큰 · 인증 코드 · 요청 제한</dd></div>
-          <div><dt>React · TypeScript</dt><dd>프론트엔드 화면</dd></div>
-        </dl>
-      </div>
-
-      <div class="sub">
-        <h3>트러블슈팅</h3>
-        <article class="card">
-          <h4><span>인증</span>메일 발송 제한이 정상 메일까지 막았다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>메일을 보내지 않은 요청에도 발송 예산이 줄어, 정상 메일이 막혔다.</dd></div>
-            <div><dt>원인</dt><dd>전체 상한이 실제 발송 수가 아니라 요청 수를 셌다.</dd></div>
-            <div><dt>해결</dt><dd>이메일 간격 · IP · 전체 발송량 세 축으로 나누고, 전체 상한은 실제 발송 수로 셌다.</dd></div>
-            <div><dt>결과</dt><dd>상한 3 검증에서 가입 5번이 모두 성공했고, 메일은 3통에서 멈췄다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>인증</span>비밀번호를 바꿔도 옛 재설정 링크가 유효했다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>먼저 받은 링크로 바뀐 비밀번호를 다시 덮어쓸 틈이 있었다.</dd></div>
-            <div><dt>원인</dt><dd>재설정 링크는 최대 30분 유효했고, 비밀번호를 바꿔도 남은 토큰이 그대로였다.</dd></div>
-            <div><dt>해결</dt><dd>비밀번호를 바꾸면 쓰지 않은 재설정 토큰을 모두 무효화했다.</dd></div>
-            <div><dt>결과</dt><dd>발급과 무효화가 겹치는 경합까지 한 줄로 세워 닫았다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>인증</span>탈퇴와 재설정이 서로를 기다릴 수 있었다</h4>
-          <dl class="facts">
-            <div><dt>문제</dt><dd>탈퇴와 재설정이 동시에 들어오면 교착이 생길 수 있었다.</dd></div>
-            <div><dt>원인</dt><dd>탈퇴는 계정 잠금 → 토큰 삭제, 재설정은 그 반대 순서였다.</dd></div>
-            <div><dt>해결</dt><dd>탈퇴를 본인 확인 → 익명화 → 토큰 폐기 → 정리 → 파티 제외 다섯 단계로 나눴다.</dd></div>
-            <div><dt>결과</dt><dd>재설정과 동시에 요청을 보내 수동으로 확인했다. 자동 동시성 테스트는 프로필 수정 · 중복 탈퇴 경합을 본다.</dd></div>
-          </dl>
-        </article>
-      </div>
-
-      <div class="sub">
-        <h3>층위별로 나눈 검증</h3>
-        <ul class="layers">
-          <li>
-            <h4>화면</h4>
-            <p class="layer-name">Vitest + Testing Library</p>
-            <p>무엇이 어디에 그려지고 동작이 그대로인지 고정</p>
-          </li>
-          <li>
-            <h4>백엔드</h4>
-            <p class="layer-name">Testcontainers</p>
-            <p>실제 PostgreSQL 컨테이너 위에서 API 계약 테스트</p>
-          </li>
-          <li>
-            <h4>화면 → API → DB</h4>
-            <p class="layer-name">로컬 백엔드 + 브라우저</p>
-            <p>자동 테스트가 못 덮는 흐름을 직접 걸어 보고 기록</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>수동 검증 기록 한 건의 흐름</h3>
-          <p>직접 쓴 화면 검증 기록 19건</p>
+        <div class="shots">
+          <img src="/images/portfolio/baro-zones.jpg" width="1280" height="720" alt="주차 구역과 차량 탐지가 표시된 화면" />
+          <img src="/images/portfolio/baro-architecture.jpg" width="1600" height="989" alt="주차바로 구성 그림" />
         </div>
-        <ol class="steps">
-          <li>
-            <strong>조건 정리</strong>
-            <span>토큰 수명 · 백엔드 장애 · 다중 탭 · 두 계정처럼 자동화가 어려운 조건을 먼저 적는다.</span>
-          </li>
-          <li>
-            <strong>조건 만들기</strong>
-            <span>토큰 수명을 40초로 띄우고, 백엔드를 내렸다 올리고, 계정 두 개를 준비한다.</span>
-          </li>
-          <li>
-            <strong>걸어 보기</strong>
-            <span>새로고침 없이 화면 안에서 이동하며 네트워크 탭으로 요청 · 응답을 본다.</span>
-          </li>
-          <li>
-            <strong>결함 처리</strong>
-            <span>Jira로 넘기고, 고친 뒤 수정 전후를 같은 절차로 다시 확인한다.</span>
-          </li>
-          <li>
-            <strong>한계 명시</strong>
-            <span>로컬 결과임을 밝히고, 배포 환경처럼 남은 검증을 기록에 적는다.</span>
-          </li>
-        </ol>
-      </div>
-
-      <div class="sub">
-        <div class="head-row">
-          <h3>QA 진행</h3>
-          <p>통합 전 QA · 통합 테스트, 실패하면 병합 보류</p>
-        </div>
-        <article class="card">
-          <h4><span>QA</span>여정 QA 관측을 재현했다</h4>
-          <dl class="facts">
-            <div><dt>관측</dt><dd>여정 QA에서 “평가 한 건에 팝콘이 두 알” 늘었다는 관측이 나왔다.</dd></div>
-            <div><dt>재현</dt><dd>계약을 확인하고, 배포 DB를 읽기 전용으로 조회하고, 저장 요청을 지연시켜 +2알 경로를 로컬에서 재현했다.</dd></div>
-            <div><dt>결과</dt><dd>21초 간격으로 저장된 평가 두 건이라 화면 결함은 아니었다. 그래도 화면이 저장 뒤 실측을 읽게 고쳤다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>E2E</span>장애 회복을 화면 안에서 확인했다</h4>
-          <dl class="facts">
-            <div><dt>방법</dt><dd>토큰 재발급 도중 백엔드를 내렸다 올렸다.</dd></div>
-            <div><dt>발견</dt><dd>재발급이 5xx를 받으면 세션이 끝나, 백엔드가 살아나도 돌아오지 못했다.</dd></div>
-            <div><dt>결과</dt><dd>Jira로 넘겨 고쳤다.</dd></div>
-          </dl>
-        </article>
-        <article class="card">
-          <h4><span>반응형</span>PC 시안을 폭 단계별로 확인했다</h4>
-          <dl class="facts">
-            <div><dt>방법</dt><dd>고정 응답으로 화면을 띄우고 412 ~ 1440px 폭 단계별로 캡처했다.</dd></div>
-            <div><dt>확인</dt><dd>가로 넘침과 겹침을 보고 배치 결함 8건을 고쳤다.</dd></div>
-            <div><dt>결과</dt><dd>test · lint · format · build 자동 검사도 함께 돌렸다.</dd></div>
-          </dl>
-        </article>
-      </div>
+        <p class="foot"><b>8</b></p>
+      </div></div>
     </section>
-  </article>
-</BaseLayout>
 
-<style>
-  .pf {
-    color: var(--text-body);
-    font-size: 1rem;
-    line-height: 1.65;
-    word-break: keep-all;
-  }
-  .pf h1, .pf h2, .pf h3, .pf h4, .pf p, .pf ul, .pf ol, .pf dl, .pf figure { margin: 0; }
-  .pf h1, .pf h2, .pf h3, .pf h4 { color: var(--text); text-wrap: balance; }
-  .pf p, .pf li, .pf dd { text-wrap: pretty; }
-  .pf strong, .pf b { color: var(--text); font-weight: 600; }
+    <section class="frame" id="slide-9" aria-label="주차바로 · 트러블슈팅 9">
+      <div class="slide"><div class="pad">
+        <h2 style="border:0;padding:0">트러블슈팅</h2>
+        <div class="cards">
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">판정</span><strong>위반 확인 시간에 근거가 없었다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>잠깐 스친 차, 잠깐 가려진 차까지 위반으로 볼 위험이 있었다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>구역에 들어온 순간 위반으로 세면, 전용 구역 방문 63건 중 56건이 오탐이었다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>파일럿 영상 3편 23,713프레임을 리플레이해 확인 시간을 실측했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>진입 1초에서 오탐 0건, 이탈 5초는 최대 재진입 간격 4.067초 위로 정했다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">판정</span><strong>이중주차가 위반으로 계산되지 않았다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>큰 차가 상대 주차면을 다 덮어도 겹침 비율이 7.1%였다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>박스 겹침 비율로 판정했는데, 분모가 가해 차량 박스였다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>상대 주차면을 침범했는지로 바꾸고 분모를 주차면 면적으로 했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>같은 시나리오 테스트에서 100%로 계산됐다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip green">성능</span><strong>실시간 판정이 느렸다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>Jetson에서 프레임당 154ms였고, 어느 단계가 느린지 근거가 없었다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>디코드 · 왜곡 보정 · 추론 · 추적 · 정규화 · 인코딩을 단계별로 재 보니 추론이 84%였다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>Jetson용 TensorRT FP16 엔진(입력 384×640)으로 바꿨다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>6.5 → 15 FPS, 프레임당 154 → 67ms로 줄었다.</span></div>
+          </article>
+        </div>
+        <p class="foot">주차바로 · 트러블슈팅 9 <b>9</b></p>
+      </div></div>
+    </section>
 
-  .kicker {
-    color: var(--text-dim);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  h1 { margin-top: 8px; font-size: 1.75rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
-  .en { margin-top: 2px; color: var(--text-dim); font-size: 0.9375rem; }
-  h2 {
-    margin-top: 40px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--hair);
-    font-size: 1.25rem;
-    font-weight: 650;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-  }
-  .about > section:first-of-type h2 { margin-top: 36px; }
-  h3 { margin-top: 0; font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
-  .lead {
-    margin-top: 16px;
-    color: var(--text);
-    font-size: 1.125rem;
-    font-weight: 550;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .about > section > p:not(.lead) { margin-top: 14px; }
+    <section class="frame" id="slide-10" aria-label="10">
+      <div class="slide s10"><div class="pad split">
+        <div>
+          <h2 style="font-size:26px;line-height:1.3;border:0;padding:0">감상 기록은 필름으로, 취향은 팝콘 맛으로 보여 주는 영화 추천 서비스</h2>
+          <p class="sub" style="font-size:18px;font-weight:650;margin-top:6px">feelm</p>
+          <p class="muted" style="margin:4px 0 0;font-size:14px">SSAFY 2학기 특화 프로젝트 · 2026.08.26 ~ 2026.10.01 · 우수상 (1등)</p>
+          <div class="head-row" style="margin-top:14px"><h3>담당 역할</h3><span class="count">참여 인원 7명</span></div>
+          <div class="role"><div></div><div><strong>팀장</strong><span>7인 팀 운영 · 요구사항 · API 명세 · ERD 정리</span></div></div>
+          <div class="role"><div></div><div><strong>계정 · 인증 백엔드</strong><span>가입 · 로그인 · 소셜 로그인 · 재설정 · 차단 · 탈퇴</span></div></div>
+          <div class="role"><div></div><div><strong>화면 연동</strong><span>공통 HTTP 클라이언트 · 인증 세션, 실제 API 연결</span></div></div>
+          <div class="role"><div></div><div><strong>취향 리포트</strong><span>캐릭터 카드 16종, 판정 규칙부터 그림까지</span></div></div>
+          <div class="role"><div></div><div><strong>검증 · QA</strong><span>통합 전 QA 진행</span></div></div>
+          <h3 style="margin-top:12px">사용 기술</h3>
+          <div class="tech">
+            <div><b>Java 21 · Spring Boot</b><span>계정 · 인증 · 온보딩 백엔드</span></div>
+            <div><b>Spring Security · JWT</b><span>로그인 세션과 토큰 재발급</span></div>
+            <div><b>PostgreSQL · Redis</b><span>계정 데이터, 리프레시 토큰 · 인증 코드 · 요청 제한</span></div>
+            <div><b>React · TypeScript</b><span>프론트엔드 화면</span></div>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="bezel a"><img src="/images/portfolio/feelm-films.jpg" width="824" height="1830" alt="feelm 필름 화면" /></div>
+          <div class="bezel b"><img src="/images/portfolio/feelm-taste.jpg" width="824" height="1830" alt="feelm 취향 화면" /></div>
+        </div>
+        <p class="foot"><b>10</b></p>
+      </div></div>
+    </section>
 
-  .who {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
-    gap: 22px;
-    align-items: start;
-    margin-top: 18px;
-  }
-  .who img { width: 104px; height: auto; border-radius: 8px; }
-  .contacts { list-style: none; margin: 14px 0 0; padding: 0; color: var(--text-dim); font-size: 0.875rem; }
-  .contacts li + li { margin-top: 4px; }
-  .pdf-link { margin-top: 14px; font-size: 0.8125rem; }
-  .pdf-link a {
-    color: var(--text-dim);
-    text-decoration: underline;
-    text-decoration-color: var(--link-line);
-    text-underline-offset: 3px;
-  }
-  .pdf-link a:hover { color: var(--text); text-decoration-color: var(--text); }
+    <section class="frame" id="slide-11" aria-label="feelm · 트러블슈팅 11">
+      <div class="slide"><div class="pad">
+        <h2 style="border:0;padding:0">트러블슈팅</h2>
+        <div class="cards">
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">인증</span><strong>메일 발송 제한이 정상 메일까지 막았다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>메일을 보내지 않은 요청에도 발송 예산이 줄어, 정상 메일이 막혔다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>전체 상한이 실제 발송 수가 아니라 요청 수를 셌다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>이메일 간격 · IP · 전체 발송량 세 축으로 나누고, 전체 상한은 실제 발송 수로 셌다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>상한 3 검증에서 가입 5번이 모두 성공했고, 메일은 3통에서 멈췄다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">인증</span><strong>비밀번호를 바꿔도 옛 재설정 링크가 유효했다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>먼저 받은 링크로 바뀐 비밀번호를 다시 덮어쓸 틈이 있었다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>재설정 링크는 최대 30분 유효했고, 비밀번호를 바꿔도 남은 토큰이 그대로였다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>비밀번호를 바꾸면 쓰지 않은 재설정 토큰을 모두 무효화했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>발급과 무효화가 겹치는 경합까지 한 줄로 세워 닫았다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">인증</span><strong>탈퇴와 재설정이 서로를 기다릴 수 있었다</strong></div>
+            <div class="tline"><span class="chip gray">문제</span><span>탈퇴와 재설정이 동시에 들어오면 교착이 생길 수 있었다.</span></div>
+            <div class="tline"><span class="chip gray">원인</span><span>탈퇴는 계정 잠금 → 토큰 삭제, 재설정은 그 반대 순서였다.</span></div>
+            <div class="tline"><span class="chip gray">해결</span><span>탈퇴를 본인 확인 → 익명화 → 토큰 폐기 → 정리 → 파티 제외 다섯 단계로 나눴다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>재설정과 동시에 요청을 보내 수동으로 확인했다. 자동 동시성 테스트는 프로필 수정 · 중복 탈퇴 경합을 본다.</span></div>
+          </article>
+        </div>
+        <p class="foot">feelm · 트러블슈팅 11 <b>11</b></p>
+      </div></div>
+    </section>
 
-  .rows > div {
-    display: grid;
-    grid-template-columns: 148px minmax(0, 1fr);
-    gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid var(--divider);
-  }
-  .rows > div:last-child { border-bottom: 1px solid var(--divider); }
-  .rows dt { color: var(--text-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-  .rows dd { display: grid; gap: 2px; }
-  .rows dd span { color: var(--text-body); }
+    <section class="frame" id="slide-12" aria-label="feelm · 테스트 방식 12">
+      <div class="slide s12"><div class="pad">
+        <h2 style="border:0;padding:0">층위별로 나눈 검증</h2>
+        <div class="layers">
+          <div><h3>화면</h3><p class="nm">Vitest + Testing Library</p><p>무엇이 어디에 그려지고<br />동작이 그대로인지 고정</p></div>
+          <div><h3>백엔드</h3><p class="nm">Testcontainers</p><p>실제 PostgreSQL 컨테이너 위에서<br />API 계약 테스트</p></div>
+          <div><h3>화면 → API → DB</h3><p class="nm">로컬 백엔드 + 브라우저</p><p>자동 테스트가 못 덮는 흐름을<br />직접 걸어 보고 기록</p></div>
+        </div>
+        <h2 style="margin-top:28px">수동 검증 기록 한 건의 흐름 <span>직접 쓴 화면 검증 기록 19건</span></h2>
+        <div class="steps" style="margin-top:12px">
+          <div class="step"><b>조건 정리</b><span>토큰 수명 · 백엔드 장애 · 다중 탭 · 두 계정처럼 자동화가 어려운 조건을 먼저 적는다.</span></div>
+          <div class="step"><b>조건 만들기</b><span>토큰 수명을 40초로 띄우고, 백엔드를 내렸다 올리고, 계정 두 개를 준비한다.</span></div>
+          <div class="step"><b>걸어 보기</b><span>새로고침 없이 화면 안에서 이동하며 네트워크 탭으로 요청 · 응답을 본다.</span></div>
+          <div class="step"><b>결함 처리</b><span>Jira로 넘기고, 고친 뒤 수정 전후를 같은 절차로 다시 확인한다.</span></div>
+          <div class="step"><b>한계 명시</b><span>로컬 결과임을 밝히고, 배포 환경처럼 남은 검증을 기록에 적는다.</span></div>
+        </div>
+        <p class="foot">feelm · 테스트 방식 12 <b>12</b></p>
+      </div></div>
+    </section>
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
-  .plain { list-style: none; margin: 14px 0 0; padding: 0; }
-  .plain li {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--divider);
-    font-size: 0.9375rem;
-  }
-  .plain li:last-child { border-bottom: 1px solid var(--divider); }
-  .when { color: var(--text-dim); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
-
-  .block { margin-top: 96px; }
-  .project > h2 { margin-top: 0; }
-  .pname { margin-top: 12px; color: var(--text); font-size: 1.0625rem; font-weight: 550; }
-  .meta { margin-top: 4px; color: var(--text-dim); font-size: 0.875rem; }
-  .sub { margin-top: 48px; }
-  .head-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 16px;
-  }
-  .head-row p { color: var(--text-dim); font-size: 0.875rem; text-wrap: pretty; }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-    color: var(--text-dim);
-    font-size: 0.875rem;
-  }
-  .legend b { margin-right: 6px; font-weight: 600; }
-
-  .skill-table { margin-top: 8px; }
-  .skill {
-    display: grid;
-    grid-template-columns: minmax(140px, 180px) 52px minmax(0, 1fr);
-    gap: 12px;
-    align-items: baseline;
-    padding: 12px 0;
-    border-top: 1px solid var(--divider);
-    font-size: 0.9375rem;
-  }
-  .skill:last-child { border-bottom: 1px solid var(--divider); }
-  .skill.head {
-    color: var(--text-dim);
-    font-size: 0.8125rem;
-    border-top: 0;
-  }
-  .skill > span:first-child { color: var(--text); font-weight: 550; }
-  .skill.head > span { color: var(--text-dim); font-weight: 400; }
-  .lv { color: var(--text); font-size: 0.8125rem; }
-
-  .shots, .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: start;
-    margin-top: 28px;
-  }
-  .screen {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    background: #fff;
-  }
-  .stack { display: grid; gap: 16px; margin-top: 28px; }
-  figure { margin-top: 0; }
-  figcaption { margin-top: 8px; color: var(--text-dim); font-size: 0.8125rem; text-align: center; text-wrap: balance; }
-
-  .roles { list-style: none; margin: 4px 0 0; padding: 0; }
-  .roles li { padding: 12px 0; border-top: 1px solid var(--divider); }
-  .roles li:last-child { border-bottom: 1px solid var(--divider); }
-  .roles strong { display: block; }
-  .roles span { display: block; margin-top: 2px; }
-
-  .facts > div {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 8px 12px;
-    padding: 8px 0;
-  }
-  .facts dt { color: var(--text-dim); font-size: 0.875rem; font-weight: 500; }
-  .card {
-    margin-top: 14px;
-    padding: 16px 18px 8px;
-    border: 1px solid var(--hair);
-    border-radius: 12px;
-  }
-  .card h4 { font-size: 1rem; font-weight: 650; line-height: 1.4; }
-  .card h4 span {
-    margin-right: 8px;
-    color: var(--text-dim);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .arch { display: grid; gap: 14px; margin-top: 16px; }
-  .chain, .lane-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .node {
-    display: inline-grid;
-    gap: 2px;
-    padding: 8px 12px;
-    border: 1px solid var(--hair);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--text);
-    font-size: 0.875rem;
-    line-height: 1.4;
-  }
-  .node small, .lane-name { color: var(--text-dim); font-size: 0.8125rem; }
-  .owned { border-color: var(--text); }
-  .ghost { border-style: dashed; color: var(--text-dim); }
-  .server { padding: 14px; border-radius: 12px; border: 1px solid var(--text); background: #fff; }
-  .server-title { color: var(--text); font-size: 0.875rem; font-weight: 600; }
-  .lane { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 10px; }
-  .arr { color: var(--text-dim); }
-  .legend-own { display: flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 0.8125rem; }
-  .legend-own i { width: 12px; height: 12px; border: 1.5px solid var(--text); border-radius: 3px; }
-
-  .reasons {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 28px;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .reasons h4 { font-size: 0.9375rem; font-weight: 650; }
-  .reasons p { margin-top: 4px; font-size: 0.9375rem; }
-
-  .stats {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 24px;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .stats strong {
-    display: block;
-    font-size: 1.75rem;
-    font-weight: 650;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-  .stats span { display: block; margin-top: 4px; color: var(--text); font-size: 0.9375rem; }
-  .stats em {
-    display: inline-block;
-    margin-left: 4px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--back);
-    color: var(--text-dim);
-    font-style: normal;
-    font-size: 0.75rem;
-    font-weight: 500;
-  }
-  .stats small { display: block; margin-top: 2px; color: var(--text-dim); font-size: 0.8125rem; }
-
-  .flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 8px;
-    margin-top: 16px;
-  }
-  .flow article {
-    flex: 1 1 140px;
-    display: grid;
-    align-content: start;
-    gap: 2px;
-    padding: 14px;
-    border: 1px solid var(--hair);
-    border-radius: 12px;
-    background: #fff;
-    font-size: 0.875rem;
-  }
-  .flow article b { font-size: 0.9375rem; }
-  .flow article span { color: var(--text-body); }
-  .flow > .arr { align-self: center; }
-
-  .chat-block {
-    display: grid;
-    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  .chat { display: grid; gap: 8px; }
-  .chat .screen { width: 100%; }
-  .after { margin-top: 28px; }
-
-  .steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-  .steps li {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 4px 16px;
-    padding: 12px 14px;
-    border: 1px solid var(--hair);
-    border-radius: 12px;
-  }
-  .steps strong { grid-row: 1 / span 3; align-self: center; }
-  .steps span { color: var(--text-body); }
-
-  .layers {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-  .layers li { padding: 14px; border: 1px solid var(--hair); border-radius: 12px; }
-  .layers h4 { font-size: 0.875rem; font-weight: 500; color: var(--text-dim); }
-  .layer-name { margin-top: 6px; color: var(--text); font-weight: 650; }
-  .layers p:last-child { margin-top: 4px; font-size: 0.9375rem; }
-
-  .tech > div {
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 12px;
-    padding: 11px 0;
-    border-top: 1px solid var(--divider);
-  }
-  .tech > div:last-child { border-bottom: 1px solid var(--divider); }
-  .tech dt { color: var(--text); font-weight: 600; font-size: 0.9375rem; }
-
-  @media (max-width: 720px) {
-    .who { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
-    .who img { width: 80px; }
-    .split, .reasons, .stats, .layers, .shots, .pair, .chat-block { grid-template-columns: 1fr; }
-    .rows > div, .tech > div, .steps li, .lane { grid-template-columns: 1fr; gap: 2px; }
-    .steps strong { grid-row: auto; }
-    .skill { grid-template-columns: minmax(0, 1fr) auto; }
-    .skill > span:last-child { grid-column: 1 / -1; }
-    .skill.head { display: none; }
-    .block { margin-top: 64px; }
-    .flow { flex-direction: column; }
-    .flow > .arr { transform: rotate(90deg); align-self: center; }
-    h1 { font-size: 1.5rem; }
-  }
-</style>
+    <section class="frame" id="slide-13" aria-label="feelm · QA 진행 13">
+      <div class="slide s13"><div class="pad">
+        <h2 style="border:0;padding:0">QA 진행 <span>통합 전 QA · 통합 테스트, 실패하면 병합 보류</span></h2>
+        <div class="cards">
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">QA</span><strong>여정 QA 관측을 재현했다</strong></div>
+            <div class="tline"><span class="chip gray">관측</span><span>여정 QA에서 “평가 한 건에 팝콘이 두 알” 늘었다는 관측이 나왔다.</span></div>
+            <div class="tline"><span class="chip gray">재현</span><span>계약을 확인하고, 배포 DB를 읽기 전용으로 조회하고, 저장 요청을 지연시켜 +2알 경로를 로컬에서 재현했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>21초 간격으로 저장된 평가 두 건이라 화면 결함은 아니었다. 그래도 화면이 저장 뒤 실측을 읽게 고쳤다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">E2E</span><strong>장애 회복을 화면 안에서 확인했다</strong></div>
+            <div class="tline"><span class="chip gray">방법</span><span>토큰 재발급 도중 백엔드를 내렸다 올렸다.</span></div>
+            <div class="tline"><span class="chip gray">발견</span><span>재발급이 5xx를 받으면 세션이 끝나, 백엔드가 살아나도 돌아오지 못했다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>Jira로 넘겨 고쳤다.</span></div>
+          </article>
+          <article class="tcard">
+            <div class="tline ttl"><span class="chip blue">반응형</span><strong>PC 시안을 폭 단계별로 확인했다</strong></div>
+            <div class="tline"><span class="chip gray">방법</span><span>고정 응답으로 화면을 띄우고 412 ~ 1440px 폭 단계별로 캡처했다.</span></div>
+            <div class="tline"><span class="chip gray">확인</span><span>가로 넘침과 겹침을 보고 배치 결함 8건을 고쳤다.</span></div>
+            <div class="tline"><span class="chip gray">결과</span><span>test · lint · format · build 자동 검사도 함께 돌렸다.</span></div>
+          </article>
+        </div>
+        <p class="foot">feelm · QA 진행 13 <b>13</b></p>
+      </div></div>
+    </section>
+  </div>
+</SlideDeck>
