@@ -1,0 +1,27 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/slides.css';
+import { SITE } from '../site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = `${title} · ${SITE.title}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg-xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
